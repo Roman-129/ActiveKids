@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>АктивКидс · Каталог занятий в Йошкар-Оле</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="catalog.css" />
+  </head>
+  <body id="top">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="index.html">
+          <svg aria-hidden="true" viewBox="0 0 50 50">
+            <g fill="var(--accent)">
+              <circle cx="25" cy="12" r="12" transform="rotate(0 25 25)" />
+              <circle cx="25" cy="12" r="12" transform="rotate(72 25 25)" />
+              <circle cx="25" cy="12" r="12" transform="rotate(144 25 25)" />
+              <circle cx="25" cy="12" r="12" transform="rotate(216 25 25)" />
+              <circle cx="25" cy="12" r="12" transform="rotate(288 25 25)" />
+              <circle cx="25" cy="25" r="13" />
+            </g>
+            <g fill="none" stroke="#0a3d38" stroke-linecap="round">
+              <path d="M18 28Q25 36 32 28" stroke-width="2.5" />
+              <path d="M19 20v2.7M31 20v2.7" stroke-width="3.7" />
+            </g>
+          </svg>
+          АктивКидс
+        </a>
+        <div class="pin">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            aria-hidden="true"
+          >
+            <path d="M12 22C8 18 3.7 13 3.7 9a8.3 8.3 0 1 1 16.6 0c0 4-4.3 9-8.3 13Z" />
+            <circle cx="12" cy="9.2" r="3" />
+          </svg>
+          Йошкар-Ола
+        </div>
+      </header>
+      <main id="catalog">
+        <a class="home-link" href="index.html#search"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7" /></svg> На главную</a>
+        <div class="catalog-heading">
+          <h1 id="catalog-title">Все занятия в Йошкар-Оле</h1>
+          <span id="total" role="status"></span>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-tools">
+            <button class="mobile-btn" id="toggle-filters" aria-expanded="false" aria-controls="filters">
+              <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z" /></svg><span id="toggle-label">Фильтры</span>
+            </button>
+            <label class="sort-control">
+              <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4M3 8l4-4 4 4M17 4v16m-4-4 4 4 4-4" /></svg>
+              <select id="sort" aria-label="Сортировать организации">
+                <option value="">По умолчанию</option>
+                <option value="low">Сначала дешевле</option>
+                <option value="high">Сначала дороже</option>
+              </select>
+              <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </label>
+          </div>
+          <aside id="filters" aria-label="Фильтры каталога">
+            <form id="refine" autocomplete="off">
+              <div class="filter-head">
+                <h2><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z" /></svg> Фильтры</h2>
+                <button id="reset-filters" type="button">Сбросить</button>
+              </div>
+              <label class="filter-group">
+                <span>Возраст ребёнка</span>
+                <span class="category-select">
+                  <select name="age" id="age" aria-label="Возраст ребёнка">
+                    <option value="">Любой возраст</option>
+                    <option value="2">2 года</option>
+                    <option value="3">3 года</option>
+                    <option value="4">4 года</option>
+                    <option value="5">5 лет</option>
+                    <option value="6">6 лет</option>
+                    <option value="7">7 лет</option>
+                    <option value="8">8 лет</option>
+                    <option value="9">9 лет</option>
+                    <option value="10">10 лет</option>
+                  </select>
+                  <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+              </label>
+              <label class="filter-group">
+                <span>Категория</span>
+                <span class="category-select">
+                  <select name="category" id="category" aria-label="Категория">
+                    <option value="">Все категории</option>
+                  </select>
+                  <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+              </label>
+              <fieldset>
+                <legend>Цена в месяц, ₽</legend>
+                <div class="price-pair">
+                  <label>От<input name="min" type="number" min="0" step="1" inputmode="numeric" aria-label="Цена от, рублей в месяц" placeholder="0" /></label>
+                  <label>До<input name="max" type="number" min="0" step="1" inputmode="numeric" aria-label="Цена до, рублей в месяц" placeholder="∞" /></label>
+                </div>
+                <small id="price-error" role="alert" hidden></small>
+                <div class="price-presets" role="group" aria-label="Диапазоны цены в месяц, ₽">
+                  <label class="price-option">
+                    <input type="radio" name="price-range" data-min="" data-max="" checked />
+                    <span>Любая цена</span>
+                  </label>
+                  <label class="price-option">
+                    <input type="radio" name="price-range" data-min="" data-max="0" />
+                    <span>Бесплатно</span>
+                  </label>
+                  <label class="price-option">
+                    <input type="radio" name="price-range" data-min="" data-max="1500" />
+                    <span>До 1 500 ₽</span>
+                  </label>
+                  <label class="price-option">
+                    <input type="radio" name="price-range" data-min="1500" data-max="2000" />
+                    <span>1 500–2 000 ₽</span>
+                  </label>
+                  <label class="price-option">
+                    <input type="radio" name="price-range" data-min="2000" data-max="2500" />
+                    <span>2 000–2 500 ₽</span>
+                  </label>
+                  <label class="price-option">
+                    <input type="radio" name="price-range" data-min="2500" data-max="3000" />
+                    <span>2 500–3 000 ₽</span>
+                  </label>
+                  <label class="price-option">
+                    <input type="radio" name="price-range" data-min="3000" data-max="" />
+                    <span>От 3 000 ₽</span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Бесплатное пробное занятие</legend>
+                <div class="options trial-choices">
+                  <label><input type="radio" name="trial" value="" checked /><span>Все</span></label>
+                  <label><input type="radio" name="trial" value="yes" /><span>Есть</span></label>
+                  <label><input type="radio" name="trial" value="no" /><span>Нет</span></label>
+                </div>
+              </fieldset>
+              <button class="btn mobile-btn" id="apply" type="submit">Показать результаты</button>
+            </form>
+          </aside>
+          <section class="results" aria-label="Организации">
+            <button id="remove-term" hidden></button>
+            <div id="listing"></div>
+            <div id="empty-results" hidden>
+              <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5M8 10.5h5" /></svg>
+              <h2>Занятий по этим условиям нет</h2>
+              <p>Попробуйте другой возраст, категорию или цену.</p>
+              <button id="clear-results" class="btn">Сбросить фильтры</button>
+            </div>
+          </section>
+        </div>
+      </main>
+      <template id="card">
+        <article class="org-card">
+          <div class="org-photo">
+            <span class="org-category"></span>
+          </div>
+          <div class="org-body">
+            <div class="org-title">
+              <h2></h2>
+              <span class="card-rating"></span>
+            </div>
+            <p class="org-summary"></p>
+            <div class="org-tags">
+              <span class="org-age"></span>
+              <span class="org-trial"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg> Пробное бесплатно</span>
+            </div>
+            <p class="org-location"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg> <span></span></p>
+            <p class="org-time"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2" /></svg> <span></span></p>
+            <div class="org-bottom">
+              <div class="org-price"></div>
+              <a class="more">Подробнее <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></a>
+            </div>
+          </div>
+        </article>
+      </template>
+      <footer>
+        <a class="brand" href="index.html">
+          <svg aria-hidden="true" viewBox="0 0 50 50">
+            <g fill="var(--accent)">
+              <circle cx="25" cy="12" r="12" transform="rotate(0 25 25)" />
+              <circle cx="25" cy="12" r="12" transform="rotate(72 25 25)" />
+              <circle cx="25" cy="12" r="12" transform="rotate(144 25 25)" />
+              <circle cx="25" cy="12" r="12" transform="rotate(216 25 25)" />
+              <circle cx="25" cy="12" r="12" transform="rotate(288 25 25)" />
+              <circle cx="25" cy="25" r="13" />
+            </g>
+            <g fill="none" stroke="#0a3d38" stroke-linecap="round">
+              <path d="M18 28Q25 36 32 28" stroke-width="2.5" />
+              <path d="M19 20v2.7M31 20v2.7" stroke-width="3.7" />
+            </g>
+          </svg>
+          АктивКидс
+        </a>
+        <span>Демонстрационный макет. Все данные секций вымышлены.</span>
+        <a href="#top" class="up">Наверх ↑</a>
+      </footer>
+    </div>
+    <script src="data.js"></script>
+    <script src="shared.js"></script>
+    <script src="catalog.js"></script>
+  </body>
+</html>
