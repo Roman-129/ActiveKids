@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { ageLabel, categoryBySlug, categoryPath, countLabel, guidePath, guides, organizationPhoto, organizations,
   price, rating, sectionPath, site } from '../../../lib/content';
 import { Breadcrumbs, liveCatalog, pageMetadata } from '../../../lib/seo';
+import { pagePath } from '../../../lib/site-paths';
 import { Icon } from '../../components/Icons';
 import { Picture } from '../../components/Picture';
 import { ReturnLink } from '../ReturnLink';
@@ -44,7 +45,7 @@ export default async function SectionPage({ params }: Props) {
       <section className="intro" aria-labelledby="org-title">
         <div id="photo"><Picture {...organizationPhoto(organization)} sizes="(max-width: 800px) 100vw, 60vw" priority /></div>
         <div className="summary">
-          <div className="summary-top"><a id="category-link" href={categoryPath(category.slug)}>{category.name}</a>
+          <div className="summary-top"><a id="category-link" href={pagePath(categoryPath(category.slug))}>{category.name}</a>
             {score && <a className="score" href="#reviews"><span className="star" aria-hidden="true">★</span><strong id="score">{score}</strong>
               <span id="review-count">{countLabel(organization.reviews.length, ['отзыв', 'отзыва', 'отзывов'])}</span></a>}
           </div>
@@ -86,7 +87,7 @@ export default async function SectionPage({ params }: Props) {
         </article>)}</div>
       </section>}
       {!!related.length && <section className="related"><h2>Похожие занятия</h2><div id="alternatives">{related.map((item) =>
-        <a className="alternative" href={sectionPath(item.slug)} key={item.slug}>
+        <a className="alternative" href={pagePath(sectionPath(item.slug))} key={item.slug}>
           <Picture {...organizationPhoto(item)} sizes="(max-width: 600px) 100vw, 33vw" />
           <div><h3>{item.name}</h3><p>{ageLabel(item.minAge, item.maxAge)} · {item.district}</p><strong>{price(item.monthlyPriceRub)}</strong></div>
         </a>)}</div></section>}

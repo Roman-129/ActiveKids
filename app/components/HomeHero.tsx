@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { assetPath } from '../../lib/site-paths';
 import styles from './HomeHero.module.css';
 
 const subjects = ['футболу', 'танцам', 'пению', 'рисованию'];
+const poster = assetPath('/hero/football.webp');
 
 export function HomeHero({ children }: { children: ReactNode }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -36,13 +38,13 @@ export function HomeHero({ children }: { children: ReactNode }) {
   }, [motionAllowed, paused]);
 
   return <section className={styles.hero}>
-    <link rel="preload" as="image" href="/hero/football.webp" fetchPriority="high" />
-    <div className={styles.backdrop} aria-hidden="true">
+    <link rel="preload" as="image" href={poster} fetchPriority="high" />
+    <div className={styles.backdrop} aria-hidden="true" style={{ backgroundImage: `url("${poster}")` }}>
       <video className={styles.video} ref={video} muted loop playsInline preload="none"
-        poster="/hero/football.webp" width="1920" height="1080"
+        poster={poster} width="1920" height="1080"
         data-playing={motionAllowed && hasPlayed} onPlaying={() => setHasPlayed(true)} onError={() => setHasPlayed(false)}>
-        <source media="(max-width: 767px)" src="/hero/football-mobile.mp4" type="video/mp4" />
-        <source src="/hero/football.mp4" type="video/mp4" />
+        <source media="(max-width: 767px)" src={assetPath('/hero/football-mobile.mp4')} type="video/mp4" />
+        <source src={assetPath('/hero/football.mp4')} type="video/mp4" />
       </video>
     </div>
     <div className={styles.copy}>

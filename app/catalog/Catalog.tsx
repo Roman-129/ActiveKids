@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Category, Organization } from '../../lib/content';
 import { ageLabel, ageOptions, countLabel, filterParams, getResults, parseFilters, sectionPath } from '../../lib/catalog-format';
 import type { Filters } from '../../lib/catalog-format';
+import { pagePath } from '../../lib/site-paths';
 import { Icon } from '../components/Icons';
 import { Picture } from '../components/Picture';
 
@@ -36,7 +37,7 @@ function CatalogCard({ row, category, options }: { row: CatalogRow; category?: C
       <p className="org-location"><Icon name="pin" /><span>{row.district} · {row.address}</span></p>
       <p className="org-time"><Icon name="time" /><span>{row.schedule}</span></p>
       <div className="org-bottom"><div className="org-price">{row.monthlyPriceRub ? <>{row.monthlyPriceRub.toLocaleString('ru-RU')} ₽<span> / мес.</span></> : 'Бесплатно'}</div>
-        <a className="more" aria-label={`Подробнее о «${row.name}»`} href={`${sectionPath(row.slug)}?${query}`}>Подробнее <Icon name="arrow" /></a>
+        <a className="more" aria-label={`Подробнее о «${row.name}»`} href={`${pagePath(sectionPath(row.slug))}?${query}`}>Подробнее <Icon name="arrow" /></a>
       </div>
     </div>
   </article>;
@@ -113,7 +114,7 @@ export function Catalog({ categories, rows, initialCategory = '' }: { categories
   }
 
   return <main id="catalog">
-    <a className="home-link" href="/#search"><Icon name="back" /> На главную</a>
+    <a className="home-link" href={pagePath('/#search')}><Icon name="back" /> На главную</a>
     <div className="catalog-heading"><h1 ref={title} id="catalog-title">{selected?.name || 'Все занятия'} в Йошкар-Оле</h1>
       <span id="total" role="status">{error ? 'Проверьте цену' : countLabel(visible.length, ['организация', 'организации', 'организаций'])}</span></div>
     <div className="catalog-body">

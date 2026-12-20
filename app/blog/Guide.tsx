@@ -1,13 +1,14 @@
 import { ageLabel, categoryBySlug, guidePath, guides, matchesAge, organizations, price, sectionPath, topicFilterPath, topicPath } from '../../lib/content';
 import type { Guide } from '../../lib/content';
 import { ArticleSchema, Breadcrumbs, pageMetadata } from '../../lib/seo';
+import { pagePath } from '../../lib/site-paths';
 import { Picture } from '../components/Picture';
 
 const coverSizes = '(max-width: 340px) 100vw, 340px';
 
 export function GuideLink({ guide }: { guide: Guide }) {
   const details = [categoryBySlug(guide.topic)?.name, ageLabel(guide.minAge, guide.maxAge)].filter(Boolean).join(' · ');
-  return <a className="blog-card-link" href={guidePath(guide)}>
+  return <a className="blog-card-link" href={pagePath(guidePath(guide))}>
     <Picture source={guide.cover} alt={guide.coverAlt} sizes={coverSizes} />
     <div className="blog-card-content">
       {details && <p className="blog-kicker">{details}</p>}
@@ -34,13 +35,13 @@ export function GuideArticle({ guide }: { guide: Guide }) {
   const sections = guide.members.flatMap((id) => organizations.filter((organization) => organization.slug === id));
   const trail = [{ name: 'Блог', path: '/blog' }, ...(category ? [{ name: category.name, path: topicPath(category.slug),
     href: topicFilterPath(category.slug) }] : []), { name: guide.title, path: guidePath(guide) }];
-  const back = <a className="blog-back" href="/blog"><span aria-hidden="true">←</span> Весь блог</a>;
+  const back = <a className="blog-back" href={pagePath('/blog')}><span aria-hidden="true">←</span> Весь блог</a>;
   return <>
     <Breadcrumbs items={trail} /><ArticleSchema guide={guide} />
     <article className="blog-article">
       <header className="article-hero"><div>
         {(category || ages) && <p className="blog-kicker">
-          {category && <a href={topicFilterPath(category.slug)}>{category.name}</a>}{category && ages ? ' · ' : ''}{ages}
+          {category && <a href={pagePath(topicFilterPath(category.slug))}>{category.name}</a>}{category && ages ? ' · ' : ''}{ages}
         </p>}
         <h1>{guide.title}</h1><p className="article-excerpt">{guide.excerpt}</p>
         {guide.publishedAt && <p><time dateTime={guide.updatedAt || guide.publishedAt}>
@@ -56,7 +57,7 @@ export function GuideArticle({ guide }: { guide: Guide }) {
         <section><h2>Перед первым занятием</h2><p>{guide.tip}</p></section>
       </div>
         {!!sections.length && <aside className="article-aside" aria-labelledby="mentioned"><h2 id="mentioned">Секции в подборке</h2><ul>
-          {sections.map((section) => <li key={section.slug}><a href={`${sectionPath(section.slug)}?guide=${encodeURIComponent(guide.slug)}`}>
+          {sections.map((section) => <li key={section.slug}><a href={`${pagePath(sectionPath(section.slug))}?guide=${encodeURIComponent(guide.slug)}`}>
             <strong>{section.name}</strong><span>{ageLabel(section.minAge, section.maxAge)} · {section.district}</span>
             <span>{price(section.monthlyPriceRub)} · {section.schedule}</span>
           </a></li>)}

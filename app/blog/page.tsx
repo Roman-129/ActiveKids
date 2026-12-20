@@ -1,5 +1,6 @@
 import { countLabel, guides, topicPath, topics } from '../../lib/content';
 import { liveBlog, pageMetadata } from '../../lib/seo';
+import { pagePath } from '../../lib/site-paths';
 import { ArticleFilter } from './ArticleFilter';
 import { GuideLink, guideCards } from './Guide';
 
@@ -17,7 +18,7 @@ export default function BlogPage() {
         <div className="blog-grid">{popular.map((guide) => <article className="blog-card" key={guide.slug}><GuideLink guide={guide} /></article>)}</div>
       </section>}
       {!!topics.length && <nav className="blog-section" aria-labelledby="topics-title"><h2 id="topics-title">Рубрики</h2><ul className="topic-links">
-        {topics.map((topic) => <li key={topic.slug}><a href={topicPath(topic.slug)}><strong>{topic.name}</strong>
+        {topics.map((topic) => <li key={topic.slug}><a href={pagePath(topicPath(topic.slug))}><strong>{topic.name}</strong>
           <span>{countLabel(guides.filter((guide) => guide.topic === topic.slug).length, ['статья', 'статьи', 'статей'])}</span>
           <span className="topic-arrow" aria-hidden="true">→</span></a></li>)}
       </ul></nav>}

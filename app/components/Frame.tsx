@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { publicMode, site } from '../../lib/content';
+import { pagePath } from '../../lib/site-paths';
 
 export function Brand({ href = '/' }: { href?: string }) {
-  return <a className="brand" href={href}>
+  return <a className="brand" href={pagePath(href)}>
     <svg aria-hidden="true" viewBox="0 0 50 50">
       <g fill="var(--accent)">{[0, 72, 144, 216, 288].map((angle) => <circle key={angle} cx="25" cy="12" r="12" transform={`rotate(${angle} 25 25)`} />)}
         <circle cx="25" cy="25" r="13" /></g>

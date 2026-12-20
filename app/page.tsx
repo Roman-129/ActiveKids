@@ -1,6 +1,7 @@
 import { ageLabel, categoryBySlug, guides, guidePath, matchesAge, organizations, site } from '../lib/content';
 import { ageOptions } from '../lib/catalog-format';
 import { liveBlog, liveCatalog, pageMetadata } from '../lib/seo';
+import { pagePath } from '../lib/site-paths';
 import { Frame } from './components/Frame';
 import { categoryIcons } from './components/HomeArt';
 import { HomeCarousel, HomeSearch } from './components/HomeControls';
@@ -19,11 +20,11 @@ export default function HomePage() {
   return <Frame home><main>
     <HomeSearch tiles={tiles} />
     {!!guides.length && <section className="section" aria-labelledby="title-g">
-      <div className="row"><h2 id="title-g">Подборки</h2><a href="/blog" className="blog-entry">Весь блог <span aria-hidden="true">→</span></a></div>
+      <div className="row"><h2 id="title-g">Подборки</h2><a href={pagePath('/blog')} className="blog-entry">Весь блог <span aria-hidden="true">→</span></a></div>
       <HomeCarousel legacyPaths={Object.fromEntries(guides.map((guide) => [guide.slug, guidePath(guide)]))}>
         {guides.map((guide) => {
           const tag = categoryBySlug(guide.topic)?.name || ageLabel(guide.minAge, guide.maxAge);
-          return <a className="story" href={guidePath(guide)} key={guide.slug} draggable={false}>
+          return <a className="story" href={pagePath(guidePath(guide))} key={guide.slug} draggable={false}>
             <div className="story-surface"><div className="cover"><Picture source={guide.cover} alt={guide.coverAlt} sizes="(max-width: 600px) 100vw, 33vw" /></div>
               <div className="body">{tag && <span className="tag">{tag}{guide.topic && guide.demo ? ' · Пример' : ''}</span>}
                 <h3>{guide.cardTitle}</h3><p>{guide.excerpt}</p><span className="read">Читать <Icon name="arrow" className="icon" /></span></div>

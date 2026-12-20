@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { categoryPath, filterKeys } from '../../lib/catalog-format';
+import { pagePath } from '../../lib/site-paths';
 import { Icon } from '../components/Icons';
 
 export function ReturnLink({ slug, category, guideLinks }: { slug: string; category: string; guideLinks: Record<string, string> }) {
@@ -23,5 +24,5 @@ export function ReturnLink({ slug, category, guideLinks }: { slug: string; categ
     filters.set('focus', slug);
     setLink({ href: `${origin}#${filters}`, label: 'К списку занятий' });
   }, [category, guideLinks, slug]);
-  return <a className="return-link" id="return" href={link.href}><Icon name="back" /> <span>{link.label}</span></a>;
+  return <a className="return-link" id="return" href={pagePath(link.href)}><Icon name="back" /> <span>{link.label}</span></a>;
 }

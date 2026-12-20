@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ageLabel, ageOptions, categoryPath, countLabel, normalize } from '../../lib/catalog-format';
 import { attachCarousel } from '../../lib/carousel';
+import { pagePath } from '../../lib/site-paths';
 import { Chevron, Icon } from './Icons';
 import { HomeHero } from './HomeHero';
 
@@ -21,14 +22,14 @@ export function HomeSearch({ tiles }: { tiles: Tile[] }) {
 
   return <>
     <HomeHero>
-      <form className="search" id="search" tabIndex={-1} role="search" action="/catalog" onSubmit={(event) => {
+      <form className="search" id="search" tabIndex={-1} role="search" action={pagePath('/catalog')} onSubmit={(event) => {
         event.preventDefault();
         const term = String(new FormData(event.currentTarget).get('q') || '').trim();
         const category = tiles.find((tile) => tile.aliases.includes(normalize(term)));
         const params = new URLSearchParams();
         if (age) params.set('age', age);
         if (term && !category) params.set('q', term);
-        location.assign((category ? categoryPath(category.slug) : '/catalog') + (params.size ? `#${params}` : ''));
+        location.assign(pagePath(category ? categoryPath(category.slug) : '/catalog') + (params.size ? `#${params}` : ''));
       }}>
         <label className="field"><span>Возраст ребёнка</span>
           <select id="age" name="age" ref={ageField} defaultValue="" onChange={(event) => setAge(event.target.value)}>
@@ -41,11 +42,11 @@ export function HomeSearch({ tiles }: { tiles: Tile[] }) {
     </HomeHero>
     <section className="section category-section">
       <div className="row category-heading"><h2>Что интересно ребёнку?</h2>
-        <a className="all-categories" id="all-categories" href={'/catalog' + ageHash}>Смотреть все категории <Icon name="arrow" className="icon" /></a>
+        <a className="all-categories" id="all-categories" href={pagePath('/catalog') + ageHash}>Смотреть все категории <Icon name="arrow" className="icon" /></a>
       </div>
       <div className="cats">{tiles.map((tile) => {
         const count = tile.counts[age ? Number(age) - 1 : 0];
-        return <a key={tile.slug} className="cat" href={categoryPath(tile.slug) + ageHash}>
+        return <a key={tile.slug} className="cat" href={pagePath(categoryPath(tile.slug)) + ageHash}>
           {tile.icon}<Icon name="diagonal" className="cat-arrow" /><h3>{tile.label}</h3>
           <span className="count">{count ? countLabel(count, tile.countForms) : 'Нет групп'}</span>
         </a>;
@@ -60,7 +61,7 @@ export function HomeCarousel({ children, legacyPaths }: { children: ReactNode; l
     const openLegacyGuide = () => {
       const hash = location.hash.slice(1);
       const path = legacyPaths[new URLSearchParams(hash).get('guide') || hash];
-      if (typeof path === 'string') location.replace(path);
+      if (typeof path === 'string') location.replace(pagePath(path));
     };
     openLegacyGuide();
     window.addEventListener('hashchange', openLegacyGuide);

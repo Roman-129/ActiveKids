@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { pagePath } from '../../../lib/site-paths';
 import { guides, topicFilterPath, topicPath, topics } from '../../../lib/content';
 import { Breadcrumbs, pageMetadata } from '../../../lib/seo';
 import { ArticleFilter } from '../ArticleFilter';
@@ -33,7 +34,7 @@ export default async function BlogEntry({ params }: Props) {
   return <>
     <Breadcrumbs items={[{ name: 'Блог', path: '/blog' }, { name: topic.name, path: topicPath(topic.slug) }]} />
     <section className="blog-banner topic-banner"><h1>{topic.heading}</h1><p>{topic.intro}</p>
-      <a className="blog-back" href={topicFilterPath(topic.slug)}>Открыть фильтры блога →</a>
+      <a className="blog-back" href={pagePath(topicFilterPath(topic.slug))}>Открыть фильтры блога →</a>
     </section>
     <ArticleFilter items={guideCards(articles)} topicPage />
   </>;
