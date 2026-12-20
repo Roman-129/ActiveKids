@@ -33,6 +33,21 @@ for (const guide of site.guides) {
   assert.ok(html.includes(guide.intro) && html.includes(guide.answer), file);
   assert.match(html, /Секции в подборке/);
   assert.match(html, /Хлебные крошки/);
+  const topicLinks = [...html.matchAll(/href="([^"]+#topic=[^"]+)"/g)].map((match) =>
+    new URL(match[1], 'https://example.test/' + file).href);
+  const expected = 'https://example.test/blog/index.html#topic=' + guide.topic;
+  assert.deepEqual(topicLinks, guide.topic ? [expected, expected] : [], file);
+}
+for (const topic of site.blogTopics) {
+  const file = 'blog/' + topic.slug + '/index.html';
+  const html = pages.get(file);
+  assert.match(html, /id="topic-articles"/);
+  const form = html.match(/<form class="blog-filters"[^>]+>.*?<\/form>/)?.[0];
+  assert.ok(form, file);
+  assert.doesNotMatch(form, /\bhidden\b/);
+  assert.match(form, /<select name="age">/);
+  assert.deepEqual([...form.matchAll(/<option value="([0-9]+)"/g)].map((match) => +match[1]),
+    [2, 3, 4, 5, 6, 7, 8, 9, 10], file);
 }
 assert.equal(pages.size, 2 + site.blogTopics.length + site.guides.length);
 assert.match(pages.get('blog/index.html'), /id="popular-title">Популярные/);
@@ -77,7 +92,8 @@ async function checkRoutes() {
       ...site.guides.flatMap((guide) => {
         const page = articlePath(guide);
         const topic = '/blog/' + guide.topic;
-        return [[topic, 200], [page, 200], [page + '/index.html', 301, page], [topic + '/', 301, topic]];
+        return [[page, 200], [page + '/index.html', 301, page],
+          ...(guide.topic ? [[topic, 200], [topic + '/', 301, topic]] : [])];
       }),
       ['/blog/unknown', 404], ['/blog/tantsy/unknown/index.html', 404], ['/sitemap-blog.example.xml', 200],
     ];

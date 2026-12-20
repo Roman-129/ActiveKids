@@ -10,10 +10,15 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (char) => (
 const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const blogPath = '/blog/';
+const topicListId = 'topic-articles';
 const topicPath = (topic) => blogPath + topic;
-const articlePath = (guide) => topicPath(guide.topic) + '/' + guide.slug;
+const articlePath = (guide) => blogPath + (guide.topic ? guide.topic + '/' : '') + guide.slug;
 const localFile = (url) => url.slice(1).replace(/\/$/, '') + '/index.html';
 const ages = Array.from({ length: 9 }, (_, index) => index + 2);
+const coversAge = (guide, age) => age >= guide.minAge && age <= guide.maxAge;
+const topicAgeRules = ages.map((age) =>
+  '#' + topicListId + ':has(form:not([data-filters-ready]) option[value="' + age + '"]:checked) ' +
+  '[data-filter-ages]:not([data-filter-ages~="' + age + '"])').join(',\n    ') + ' { display: none; }';
 const ageLabel = (min, max = min) => (min === max ? min : min + '–' + max) + (max < 5 ? ' года' : ' лет');
 const plural = new Intl.PluralRules('ru');
 const articleForms = { one: 'статья', few: 'статьи', many: 'статей', other: 'статей' };
@@ -28,8 +33,9 @@ function loadSite() {
 
 function validate(site) {
   const topics = new Set();
+  const categories = new Set(site.categories.map((category) => category.slug));
   for (const topic of site.blogTopics) {
-    if (!slugPattern.test(topic.slug) || topics.has(topic.slug) || !topic.heading || !topic.intro) {
+    if (!categories.has(topic.slug) || topics.has(topic.slug) || !topic.heading || !topic.intro) {
       throw new Error('Проверьте рубрику ' + topic.slug);
     }
     topics.add(topic.slug);
@@ -37,8 +43,10 @@ function validate(site) {
   const orgs = new Set(site.organizations.map((org) => org.slug));
   const slugs = new Set();
   for (const guide of site.guides) {
-    if (!slugPattern.test(guide.slug) || slugs.has(guide.slug) || !topics.has(guide.topic) ||
-        !ages.includes(guide.minAge) || !ages.includes(guide.maxAge) || guide.minAge > guide.maxAge ||
+    const hasAge = guide.minAge !== undefined || guide.maxAge !== undefined;
+    if (!slugPattern.test(guide.slug) || slugs.has(guide.slug) ||
+        (guide.topic ? !categories.has(guide.topic) : categories.has(guide.slug)) ||
+        (hasAge && (!ages.includes(guide.minAge) || !ages.includes(guide.maxAge) || guide.minAge > guide.maxAge)) ||
         !/^photos\/[a-z0-9-]+\.jpg$/.test(guide.cover) || !guide.coverAlt ||
         !fs.existsSync(path.join(root, guide.cover)) || !guide.members.every((id) => orgs.has(id))) {
       throw new Error('Проверьте данные статьи ' + guide.slug);
@@ -61,7 +69,13 @@ function buildBlog(site, origin = '') {
   const organizations = new Map(site.organizations.map((org) => [org.slug, org]));
   const guides = origin ? site.guides.filter((guide) =>
     verified(guide) && guide.members.every((id) => verified(organizations.get(id)))) : site.guides;
-  const topics = site.blogTopics.filter((topic) => guides.some((guide) => guide.topic === topic.slug));
+  const topics = site.categories.filter((category) => guides.some((guide) => guide.topic === category.slug))
+    .map((category) => {
+      const editorial = site.blogTopics.find((topic) => topic.slug === category.slug);
+      return { slug: category.slug, title: category.name,
+        heading: editorial?.heading || category.name + ' для детей в Йошкар-Оле',
+        intro: editorial?.intro || 'Статьи и подборки занятий для родителей в Йошкар-Оле.' };
+    });
   if (!guides.length) return pages;
 
   const entries = [{ url: blogPath }];
@@ -83,7 +97,7 @@ function buildBlog(site, origin = '') {
         : '<span aria-current="page">' + escape(name) + '</span>') + '</li>').join('') + '</ol></nav>';
   }
 
-  function page(url, title, description, content, { cover, kind = 'website', trail = [], filters = false, guide } = {}) {
+  function page(url, title, description, content, { cover, kind = 'website', trail = [], filters = false, topicFilter = false, guide } = {}) {
     const { asset, href } = links(url);
     const absolute = (value) => origin + value;
     const fullTitle = title + ' · ' + site.brand;
@@ -119,6 +133,7 @@ function buildBlog(site, origin = '') {
       schemas.map((schema) => '  <script type="application/ld+json">' + json(schema) + '</script>\n').join('') +
       '  <link rel="stylesheet" href="' + asset('styles.css') + '">\n' +
       '  <link rel="stylesheet" href="' + asset('blog/blog.css') + '">\n' +
+      (topicFilter ? '  <style>\n    ' + topicAgeRules + '\n  </style>\n' : '') +
       (filters ? '  <script defer src="' + asset('blog/filters.js') + '"></script>\n' : '') +
       '</head>\n<body class="blog-page" id="top">\n<div class="wrap">\n' +
       '  <header class="blog-header"><a class="brand" href="' + asset('index.html') + '">' + brand + '</a>' +
@@ -134,15 +149,16 @@ function buildBlog(site, origin = '') {
       (hero ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
   }
 
-  function card(guide, { asset, href }, heading = 'h3', filterable = false) {
+  function card(guide, { asset, href }, { filterable = false, topicFilter = false } = {}) {
     const topic = topics.find((item) => item.slug === guide.topic);
-    const tags = filterable ? ' data-article data-topic="' + guide.topic + '" data-min-age="' +
-      guide.minAge + '" data-max-age="' + guide.maxAge + '"' : '';
-    return '        <article class="blog-card"' + tags + '><a class="blog-card-link" href="' +
+    const label = [topic?.title, guide.minAge === undefined ? '' : ageLabel(guide.minAge, guide.maxAge)].filter(Boolean).join(' · ');
+    const tags = filterable ? ' data-article data-topic="' + (guide.topic || '') + '" data-min-age="' +
+      (guide.minAge ?? '') + '" data-max-age="' + (guide.maxAge ?? '') + '"' : '';
+    const ageTags = topicFilter ? ' data-filter-ages="' + ages.filter((age) => coversAge(guide, age)).join(' ') + '"' : '';
+    return '        <article class="blog-card"' + tags + ageTags + '><a class="blog-card-link" href="' +
       href(articlePath(guide)) + '">' + picture(guide, asset) +
-      '<div class="blog-card-content"><p class="blog-kicker">' + escape(topic.title) + ' · ' +
-      ageLabel(guide.minAge, guide.maxAge) + '</p><' + heading + '>' + escape(guide.cardTitle) +
-      '</' + heading + '><p>' + escape(guide.excerpt) +
+      '<div class="blog-card-content">' + (label ? '<p class="blog-kicker">' + escape(label) + '</p>' : '') +
+      '<h3>' + escape(guide.cardTitle) + '</h3><p>' + escape(guide.excerpt) +
       '</p><span class="blog-read" aria-hidden="true">Читать <span>→</span></span></div></a></article>\n';
   }
 
@@ -152,7 +168,7 @@ function buildBlog(site, origin = '') {
   }
 
   function filterBar(showTopics) {
-    return '    <form class="blog-filters" aria-label="Фильтры статей" hidden>' +
+    return '<form class="blog-filters" id="blog-filters" aria-label="Фильтры статей"' + (showTopics ? ' hidden' : '') + '>' +
       (showTopics ? '<label>Тема<select name="topic"><option value="">Все темы</option>' +
         topics.map((topic) => '<option value="' + topic.slug + '">' + escape(topic.title) + '</option>').join('') +
         '</select></label>' : '') +
@@ -160,13 +176,17 @@ function buildBlog(site, origin = '') {
       '<button class="blog-reset" type="reset">Сбросить</button></form>';
   }
 
-  function listing(items, urls, title) {
-    return '    <section class="blog-section" aria-labelledby="articles-title">\n' +
+  function listing(items, urls, title, topicFilter = false) {
+    const attrs = topicFilter ? ' id="' + topicListId + '"' : '';
+    const emptyAges = ages.filter((age) => !items.some((guide) => coversAge(guide, age))).join(' ');
+    const emptyAttrs = topicFilter ? ' data-filter-ages="' + emptyAges + '"' : ' hidden';
+    return '    <section class="blog-section" aria-labelledby="articles-title"' + attrs + '>\n' +
       '      <div class="blog-section-head"><h2 id="articles-title">' + title +
       '</h2><p data-result-count role="status">' + amount(items.length) + '</p></div>\n' +
-      '      <div class="blog-grid">' + items.map((guide) => card(guide, urls, 'h3', true)).join('') + '</div>\n' +
-      '      <div class="blog-empty" hidden><p>Для этих условий пока нет статей.</p>' +
-      '<button type="button" data-reset-filters class="blog-reset">Сбросить фильтры</button></div>\n' +
+      (topicFilter ? '      ' + filterBar(false) + '\n' : '') +
+      '      <div class="blog-grid">' + items.map((guide) => card(guide, urls, { filterable: true, topicFilter })).join('') + '</div>\n' +
+      '      <div class="blog-empty"' + emptyAttrs + '><p>Для этих условий пока нет статей.</p>' +
+      '<button type="reset" form="blog-filters" class="blog-reset">Сбросить фильтры</button></div>\n' +
       '    </section>';
   }
 
@@ -174,7 +194,7 @@ function buildBlog(site, origin = '') {
   const popular = guides.filter((guide) => guide.popular).slice(0, 3);
   const homeContent = [
     '    <section class="blog-banner"><h1>' + blogName + '</h1><p>' + blogSummary + '</p></section>',
-    filterBar(true),
+    '    ' + filterBar(true),
     popular.length ? '    <section class="blog-section" data-unfiltered aria-labelledby="popular-title">' +
       '<div class="blog-section-head"><h2 id="popular-title">Популярные</h2><p>Выбор редакции</p></div>' +
       '<div class="blog-grid">' + popular.map((guide) => card(guide, home)).join('') + '</div></section>' : '',
@@ -196,21 +216,26 @@ function buildBlog(site, origin = '') {
       breadcrumb(trail, urls.href),
       '    <section class="blog-banner topic-banner"><h1>' + escape(topic.heading) + '</h1><p>' +
         escape(topic.intro) + '</p></section>',
-      filterBar(false),
-      listing(items, urls, 'Подборки по теме'),
+      listing(items, urls, 'Подборки по теме', true),
     ].join('\n');
-    page(url, topic.heading, topic.intro, content, { trail, cover: items[0].cover, filters: true });
+    page(url, topic.heading, topic.intro, content, { trail, cover: items[0].cover, filters: true, topicFilter: true });
     entries.push({ url });
+  }
 
-    for (const guide of items) {
+  for (const guide of guides) {
+      const topic = topics.find((item) => item.slug === guide.topic);
+      const url = topic && topicPath(topic.slug);
       const articleUrl = articlePath(guide);
       const urls = links(articleUrl);
       const related = guides.filter((item) => item !== guide).sort((a, b) => {
-        const score = (item) => 20 * (item.topic === guide.topic) +
-          Math.max(0, Math.min(item.maxAge, guide.maxAge) - Math.max(item.minAge, guide.minAge) + 1);
+        const score = (item) => 20 * Number(!!guide.topic && item.topic === guide.topic) +
+          (Math.max(0, Math.min(item.maxAge, guide.maxAge) - Math.max(item.minAge, guide.minAge) + 1) || 0);
         return score(b) - score(a);
       }).slice(0, 2);
-      const articleTrail = [...trail, [guide.title, articleUrl]];
+      const articleTrail = [['Блог', blogPath], ...(topic ? [[topic.title, url]] : []), [guide.title, articleUrl]];
+      const topicLink = topic && urls.href(blogPath) + '#topic=' + topic.slug;
+      const articleAge = guide.minAge === undefined ? '' : ageLabel(guide.minAge, guide.maxAge);
+      const badge = [topic ? '<a href="' + topicLink + '">' + escape(topic.title) + '</a>' : '', articleAge].filter(Boolean).join(' · ');
       const orgLink = (org) => {
         const query = new URLSearchParams({ id: org.slug, guide: guide.slug });
         const tuition = org.monthlyPriceRub === 0 ? 'Бесплатно' : org.monthlyPriceRub.toLocaleString('ru-RU') + ' ₽/мес.';
@@ -220,10 +245,9 @@ function buildBlog(site, origin = '') {
       };
       const back = '<a class="blog-back" href="' + urls.href(blogPath) + '"><span aria-hidden="true">←</span> Весь блог</a>';
       const content = [
-        breadcrumb(articleTrail, urls.href),
+        breadcrumb(articleTrail, (target) => target === url ? topicLink : urls.href(target)),
         '    <article class="blog-article">',
-        '      <header class="article-hero"><div><p class="blog-kicker"><a href="' + urls.href(url) + '">' +
-          escape(topic.title) + '</a> · ' + ageLabel(guide.minAge, guide.maxAge) + '</p><h1>' +
+        '      <header class="article-hero"><div>' + (badge ? '<p class="blog-kicker">' + badge + '</p>' : '') + '<h1>' +
           escape(guide.title) + '</h1><p class="article-excerpt">' + escape(guide.excerpt) + '</p>' +
           back + '</div>' + picture(guide, urls.asset, true) + '</header>',
         !origin && (guide.demo || !guide.members.every((id) => verified(organizations.get(id))))
@@ -247,7 +271,6 @@ function buildBlog(site, origin = '') {
         trail: articleTrail, cover: guide.cover, kind: 'article', guide,
       });
       entries.push({ url: articleUrl, lastmod: guide.updatedAt || guide.publishedAt });
-    }
   }
   if (origin) pages.set('sitemap-blog.xml', sitemap(origin, entries));
   else pages.set('sitemap-blog.example.xml', sitemap('https://example.com', entries).replace(

@@ -56,8 +56,8 @@
     save();
     (topic || age).focus();
   });
-  empty.querySelector('button').addEventListener('click', () => form.reset());
   window.addEventListener('hashchange', applyFragment);
   applyFragment();
+  form.dataset.filtersReady = '';
   form.hidden = false;
 })();

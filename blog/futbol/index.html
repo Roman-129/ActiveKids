@@ -12,6 +12,17 @@
   <meta property="og:image" content="../../photos/guide-football.jpg">
   <link rel="stylesheet" href="../../styles.css">
   <link rel="stylesheet" href="../../blog/blog.css">
+  <style>
+    #topic-articles:has(form:not([data-filters-ready]) option[value="2"]:checked) [data-filter-ages]:not([data-filter-ages~="2"]),
+    #topic-articles:has(form:not([data-filters-ready]) option[value="3"]:checked) [data-filter-ages]:not([data-filter-ages~="3"]),
+    #topic-articles:has(form:not([data-filters-ready]) option[value="4"]:checked) [data-filter-ages]:not([data-filter-ages~="4"]),
+    #topic-articles:has(form:not([data-filters-ready]) option[value="5"]:checked) [data-filter-ages]:not([data-filter-ages~="5"]),
+    #topic-articles:has(form:not([data-filters-ready]) option[value="6"]:checked) [data-filter-ages]:not([data-filter-ages~="6"]),
+    #topic-articles:has(form:not([data-filters-ready]) option[value="7"]:checked) [data-filter-ages]:not([data-filter-ages~="7"]),
+    #topic-articles:has(form:not([data-filters-ready]) option[value="8"]:checked) [data-filter-ages]:not([data-filter-ages~="8"]),
+    #topic-articles:has(form:not([data-filters-ready]) option[value="9"]:checked) [data-filter-ages]:not([data-filter-ages~="9"]),
+    #topic-articles:has(form:not([data-filters-ready]) option[value="10"]:checked) [data-filter-ages]:not([data-filter-ages~="10"]) { display: none; }
+  </style>
   <script defer src="../../blog/filters.js"></script>
 </head>
 <body class="blog-page" id="top">
@@ -20,12 +31,12 @@
   <main>
 <nav class="breadcrumbs" aria-label="Хлебные крошки"><ol><li><a href="../../blog/index.html">Блог</a></li><li><span aria-current="page">Футбол</span></li></ol></nav>
     <section class="blog-banner topic-banner"><h1>Футбол для детей в Йошкар-Оле</h1><p>На первой тренировке ребёнку важны размер группы и темп занятий. Для дошкольников ищите короткие игровые уроки. Если ребёнок уже играет, уточните, как тренер распределяет детей по уровню и сколько времени отводит матчам.</p></section>
-    <form class="blog-filters" aria-label="Фильтры статей" hidden><label>Возраст ребёнка<select name="age"><option value="">Любой возраст</option><option value="2">2 года</option><option value="3">3 года</option><option value="4">4 года</option><option value="5">5 лет</option><option value="6">6 лет</option><option value="7">7 лет</option><option value="8">8 лет</option><option value="9">9 лет</option><option value="10">10 лет</option></select></label><button class="blog-reset" type="reset">Сбросить</button></form>
-    <section class="blog-section" aria-labelledby="articles-title">
+    <section class="blog-section" aria-labelledby="articles-title" id="topic-articles">
       <div class="blog-section-head"><h2 id="articles-title">Подборки по теме</h2><p data-result-count role="status">1 статья</p></div>
-      <div class="blog-grid">        <article class="blog-card" data-article data-topic="futbol" data-min-age="3" data-max-age="10"><a class="blog-card-link" href="../../blog/futbol/futbol-v-tsentre/index.html"><img src="../../photos/guide-football.jpg" alt="Мальчик играет в футбол" loading="lazy" decoding="async"><div class="blog-card-content"><p class="blog-kicker">Футбол · 3–10 лет</p><h3>Футбол в центре Йошкар-Олы</h3><p>Две секции с разным графиком. Где берут с трёх лет?</p><span class="blog-read" aria-hidden="true">Читать <span>→</span></span></div></a></article>
+      <form class="blog-filters" id="blog-filters" aria-label="Фильтры статей"><label>Возраст ребёнка<select name="age"><option value="">Любой возраст</option><option value="2">2 года</option><option value="3">3 года</option><option value="4">4 года</option><option value="5">5 лет</option><option value="6">6 лет</option><option value="7">7 лет</option><option value="8">8 лет</option><option value="9">9 лет</option><option value="10">10 лет</option></select></label><button class="blog-reset" type="reset">Сбросить</button></form>
+      <div class="blog-grid">        <article class="blog-card" data-article data-topic="futbol" data-min-age="3" data-max-age="10" data-filter-ages="3 4 5 6 7 8 9 10"><a class="blog-card-link" href="../../blog/futbol/futbol-v-tsentre/index.html"><img src="../../photos/guide-football.jpg" alt="Мальчик играет в футбол" loading="lazy" decoding="async"><div class="blog-card-content"><p class="blog-kicker">Футбол · 3–10 лет</p><h3>Футбол в центре Йошкар-Олы</h3><p>Две секции с разным графиком. Где берут с трёх лет?</p><span class="blog-read" aria-hidden="true">Читать <span>→</span></span></div></a></article>
 </div>
-      <div class="blog-empty" hidden><p>Для этих условий пока нет статей.</p><button type="button" data-reset-filters class="blog-reset">Сбросить фильтры</button></div>
+      <div class="blog-empty" data-filter-ages="2"><p>Для этих условий пока нет статей.</p><button type="reset" form="blog-filters" class="blog-reset">Сбросить фильтры</button></div>
     </section>
   </main>
   <footer class="blog-footer"><span>АктивКидс · Йошкар-Ола</span><a class="up" href="#top">Наверх ↑</a></footer>

@@ -1,0 +1,92 @@
+const assert = require('node:assert/strict');
+const sharp = require('sharp');
+const site = require('../data.js');
+
+const base = process.env.CHECK_URL || 'http://127.0.0.1:3000';
+const origin = process.env.SITE_URL;
+const pathFor = (guide) => `/blog/${guide.topic ? guide.topic + '/' : ''}${guide.slug}`;
+const includesText = (html, text) => html.includes(text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;'));
+
+async function request(path, status) {
+  const response = await fetch(new URL(path, base), { redirect: 'manual' });
+  assert.equal(response.status, status, path);
+  return response;
+}
+
+async function check() {
+  const pages = [
+    { path: '/', text: 'Найдите подходящее занятие', link: '/catalog/futbol' },
+    { path: '/catalog', text: 'Круто', link: '/sections/kruto?from=catalog' },
+    { path: '/blog', text: 'Три кружка до 2 000 ₽ в месяц', link: '/blog/kruzhki-do-2000' },
+    ...site.categories.map((category) => ({ path: `/catalog/${category.slug}`, text: `${category.name} в Йошкар-Оле`,
+      link: `/sections/${site.organizations.find((item) => item.category === category.slug).slug}?` })),
+    ...site.organizations.map((organization) => ({ path: `/sections/${organization.slug}`, text: organization.description,
+      link: `/catalog/${organization.category}` })),
+    ...site.blogTopics.map((topic) => ({ path: `/blog/${topic.slug}`, text: topic.intro,
+      link: pathFor(site.guides.find((guide) => guide.topic === topic.slug)) })),
+    ...site.guides.map((guide) => ({ path: pathFor(guide), text: guide.intro,
+      link: guide.topic ? `/blog#topic=${guide.topic}` : '/blog', guide })),
+  ];
+  const titles = new Set();
+  const descriptions = new Set();
+  const photos = new Set();
+  for (const { path, text, link, guide } of pages) {
+    const html = await (await request(path, 200)).text();
+    const body = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<!--[^]*?-->/g, '');
+    assert.equal([...body.matchAll(/<h1(?:\s|>)/g)].length, 1, path);
+    if (path === '/') {
+      const heading = body.match(/<h1\b[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]+>/g, '');
+      assert.equal(heading, 'Найдите подходящее занятие по футболу для вашего ребенка');
+      assert.match(body, /<video\b[^>]*poster="\/hero\/football.webp"/);
+      assert.match(body, /<form\b[^>]*id="search"/);
+      for (const file of ['football-mobile.mp4', 'football.mp4', 'football.webp']) {
+        const asset = await request('/hero/' + file, 200);
+        assert.ok(Number(asset.headers.get('content-length')) > 0, file);
+        await asset.body.cancel();
+      }
+    }
+    assert.ok(includesText(body, text), `${path} · текст в HTML`);
+    assert.ok(body.includes(`href="${link}`), `${path} · ссылка ${link}`);
+    titles.add(body.match(/<title>([^<]+)<\/title>/)?.[1]);
+    descriptions.add(body.match(/<meta name="description" content="([^"]+)"/)?.[1]);
+    assert.match(body, /<meta name="robots" content="noindex, follow"/, path);
+    if (origin) {
+      const canonical = body.match(/rel="canonical" href="([^"]+)"/)?.[1];
+      assert.ok(canonical && new URL(canonical).href === new URL(path, origin).href, `${path} · canonical`);
+    }
+    if (guide?.topic) assert.equal(body.match(new RegExp(`href="/blog#topic=${guide.topic}"`, 'g'))?.length, 2, path);
+    if (guide && !guide.topic) assert.doesNotMatch(body, /Бюджет|byudzhet/);
+    const photo = body.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    assert.ok(photo, path);
+    photos.add(new URL(photo).pathname);
+    for (const image of body.matchAll(/<img\b[^>]+>/g)) {
+      assert.match(image[0], /src="\/media\/[^" ]+\.webp"/, path);
+      assert.match(image[0], /\balt="[^"]+"/, path);
+      assert.match(image[0], /\bwidth="\d+"/, path);
+      assert.match(image[0], /\bheight="\d+"/, path);
+    }
+  }
+  assert.equal(titles.size, pages.length);
+  assert.equal(descriptions.size, pages.length);
+  for (const photo of photos) {
+    const response = await request(photo, 200);
+    const { width, height } = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    assert.deepEqual([width, height], [1200, 630], photo);
+  }
+  for (const [route, destination] of [
+    ['/index.html', '/'], ['/catalog.html', '/catalog'], ['/blog/', '/blog'],
+    ['/blog/index.html', '/blog'], ['/blog/byudzhet', '/blog'],
+    ['/blog/byudzhet/kruzhki-do-2000/index.html', '/blog/kruzhki-do-2000'],
+    ['/blog/futbol/futbol-v-tsentre/index.html', '/blog/futbol/futbol-v-tsentre'],
+    ['/organization.html?id=kruto', '/sections/kruto'],
+  ]) {
+    const result = await request(route, 308);
+    assert.equal(new URL(result.headers.get('location'), base).pathname, destination, route);
+  }
+  for (const route of ['/sections/missing', '/catalog/missing', '/blog/missing', '/blog/futbol/missing']) await request(route, 404);
+  assert.doesNotMatch(await (await request('/sitemap.xml', 200)).text(), /<loc>/);
+  assert.match(await (await request('/robots.txt', 200)).text(), /User-Agent: \*/i);
+  console.log(`OK · ${pages.length} HTML-страниц, ${photos.size} OG-обложек, перенаправления, 404, robots и Sitemap`);
+}
+
+check().catch((error) => { console.error(error); process.exitCode = 1; });

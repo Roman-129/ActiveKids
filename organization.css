@@ -23,7 +23,7 @@
 }
 .return-link {
   width: fit-content;
-  color: var(--teal);
+  color: var(--teal-text);
   font: 15px os;
   padding: 6px 0;
   margin-bottom: 18px;
@@ -67,7 +67,7 @@
 }
 #category-link {
   background: var(--mint);
-  color: var(--teal);
+  color: var(--teal-text);
   border-radius: 24px;
   padding: 7px 14px;
   font: 14px os;
@@ -81,7 +81,7 @@
   font-size: 21px;
 }
 #review-count {
-  color: var(--teal);
+  color: var(--teal-text);
   margin-left: 3px;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -119,13 +119,13 @@
   color: var(--muted);
 }
 #trial.available {
-  color: var(--teal);
+  color: var(--teal-text);
 }
 .available::before, #included li::before {
   content: '✓';
   font-family: Arial, sans-serif;
   font-weight: bold;
-  color: var(--teal);
+  color: var(--teal-text);
   margin-right: 8px;
 }
 .jump {
@@ -189,7 +189,7 @@
   cursor: pointer;
   padding: 14px 0;
   font: 16px/1.4 os;
-  color: var(--teal);
+  color: var(--teal-text);
 }
 .program summary::-webkit-details-marker {
   display: none;
@@ -241,7 +241,7 @@
   flex-wrap: wrap;
 }
 #average {
-  color: var(--teal);
+  color: var(--teal-text);
   font: 19px os;
 }
 .demo {
@@ -274,7 +274,7 @@
   font: 18px nb;
 }
 .review:nth-child(2) .avatar {
-  color: var(--teal);
+  color: var(--teal-text);
   background: var(--mint);
 }
 .review:nth-child(3) .avatar {
@@ -319,7 +319,7 @@
 }
 .alternative strong {
   font: 16px os;
-  color: var(--teal);
+  color: var(--teal-text);
 }
 @media (max-width: 1020px) {
   .intro, .profile-columns {

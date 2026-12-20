@@ -71,7 +71,7 @@ function checkCards(rows, key, prefix) {
     const item = rows[a.attrs[key]];
     assert.ok(item, key + '=' + a.attrs[key]);
     const href = key === 'data-cat' ? 'catalog.html#category=' + item.slug :
-      'blog/' + item.topic + '/' + item.slug + '/index.html';
+      'blog/' + (item.topic ? item.topic + '/' : '') + item.slug + '/index.html';
     assert.equal(a.attrs.href, href);
   }
   rows.forEach((item, i) => {
@@ -107,6 +107,10 @@ for (const name of resources) assert.ok(fs.existsSync(file(name)), 'Нет фа�
 const examples = [
   ['', 3, ['pervyy-pas', 'topotushki', 'v-ritme', 'notki', 'pyatnyshko']],
   ['танцы', 3, ['topotushki', 'v-ritme']],
+  ['танцам', 3, ['topotushki', 'v-ritme']],
+  ['футболу', 6, ['kruto', 'pervyy-pas', 'myach-v-igre']],
+  ['пению', 3, ['notki']],
+  ['рисованию', 3, ['pyatnyshko']],
   ['шахматы', 2, []],
   ['футбол', 6, ['kruto', 'pervyy-pas', 'myach-v-igre']],
   ['роботы', 7, ['vintik', 'kod-i-kolesa']],

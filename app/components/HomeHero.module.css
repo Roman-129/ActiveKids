@@ -1,0 +1,161 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(var(--gutter), 1fr) min(1184px, 100% - 2 * var(--gutter)) minmax(var(--gutter), 1fr);
+  /* The search spans two equal rows. The video ends between them. */
+  grid-template-rows: auto 1fr 1fr;
+  color: white;
+  text-align: left;
+}
+
+.backdrop {
+  grid-area: 1 / 1 / 3 / -1;
+  position: relative;
+  z-index: -1;
+  background: var(--ink) url('/hero/football.webp') 50% 65% / cover no-repeat;
+}
+
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 22%), transparent 28% 72%, rgb(0 0 0 / 22%));
+  pointer-events: none;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 65%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.video[data-playing="true"] {
+  opacity: 1;
+}
+
+.copy {
+  grid-area: 1 / 2;
+  padding-block: calc(var(--header-height) + clamp(56px, 6vw, 104px)) clamp(64px, 8vw, 100px);
+}
+
+.title {
+  font-family: 'Nunito Variable', nb, Arial, sans-serif;
+  font-size: clamp(42px, 4.65vw, 72px);
+  font-weight: 800;
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+.title .line {
+  display: block;
+  color: inherit;
+  margin-bottom: 0.1em;
+  white-space: nowrap;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  font-weight: inherit;
+  color: #ff9c46;
+}
+
+.word svg {
+  position: absolute;
+  width: 103%;
+  height: 0.17em;
+  bottom: -0.07em;
+  left: -1%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word[data-enter="true"] {
+    animation: appear 900ms ease-out both;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.description {
+  max-width: 660px;
+  margin-top: 24px;
+  font: 19px/1.5 or, Arial, sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero form {
+  grid-area: 2 / 2 / 4;
+  z-index: 1;
+  width: min(100%, 860px);
+  min-height: 76px;
+  margin-inline: 0;
+  box-shadow: 0 6px 28px #0002;
+}
+
+.hero form > label {
+  grid-template-rows: 18px 30px;
+}
+
+.hero form :is(input, select) {
+  height: 30px;
+}
+
+.hero form label svg {
+  bottom: 11px;
+}
+
+.hero form > button[type="submit"] {
+  min-height: 54px;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  grid-area: 1 / 2;
+  align-self: end;
+  justify-self: end;
+  margin-bottom: 12px;
+  width: 44px;
+  height: 44px;
+  background: #101d1b66;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+}
+
+.toggle:hover {
+  background: #101d1bc9;
+}
+
+.toggle:focus-visible {
+  outline-color: white;
+}
+
+@media (max-width: 767px) {
+  .hero form > button[type="submit"] {
+    min-height: 48px;
+  }
+  .title {
+    font-size: clamp(28px, 8.7vw, 44px);
+  }
+  .description {
+    max-width: 440px;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+  .backdrop {
+    background-position: 61% center;
+  }
+  .video {
+    object-position: 61% center;
+  }
+}

@@ -1,0 +1,27 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { categoryPath, filterKeys } from '../../lib/catalog-format';
+import { Icon } from '../components/Icons';
+
+export function ReturnLink({ slug, category, guideLinks }: { slug: string; category: string; guideLinks: Record<string, string> }) {
+  const [link, setLink] = useState({ href: categoryPath(category), label: 'К списку занятий' });
+  useEffect(() => {
+    const query = new URLSearchParams(location.search);
+    const guide = guideLinks[query.get('guide') || ''];
+    if (typeof guide === 'string') {
+      setLink({ href: guide, label: 'К подборке' });
+      return;
+    }
+    const filters = new URLSearchParams();
+    for (const key of filterKeys) {
+      const value = query.get(key);
+      if (value) filters.set(key, value);
+    }
+    // Ссылка из общего каталога не должна внезапно включить рубрику секции.
+    const origin = query.get('from') === 'catalog' || filters.size ? '/catalog' : categoryPath(category);
+    filters.set('focus', slug);
+    setLink({ href: `${origin}#${filters}`, label: 'К списку занятий' });
+  }, [category, guideLinks, slug]);
+  return <a className="return-link" id="return" href={link.href}><Icon name="back" /> <span>{link.label}</span></a>;
+}

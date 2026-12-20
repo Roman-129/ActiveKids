@@ -11,6 +11,7 @@ const contentTypes = {
   '.xml': 'application/xml; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
 };
 
 function createServer(directory = root) {
@@ -21,11 +22,16 @@ function createServer(directory = root) {
     }
     const { pathname, search } = new URL(request.url, 'http://localhost');
     const cleaned = pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
+    const legacy = { '/blog/byudzhet': '/blog/', '/blog/byudzhet/kruzhki-do-2000': '/blog/kruzhki-do-2000' };
+    if (Object.hasOwn(legacy, cleaned)) {
+      response.writeHead(301, { Location: legacy[cleaned] + search }).end();
+      return;
+    }
     const topicOrArticle = /^\/blog(?:\/[a-z0-9-]+){0,2}$/.test(cleaned);
     const canonical = cleaned === '/blog' ? '/blog/' : cleaned;
     const file = topicOrArticle ? cleaned.slice(1) + '/index.html' :
       pathname === '/' ? 'index.html' : pathname.slice(1);
-    const allowed = /^(?:blog\/|photos\/|fonts\/)?[a-z0-9-]+\.(?:html|css|js|jpg|woff2|xml)$/.test(file) ||
+    const allowed = /^(?:blog\/|photos\/|fonts\/)?[a-z0-9-]+\.(?:html|css|js|jpg|woff2?|xml)$/.test(file) ||
       file === 'sitemap-blog.example.xml' || topicOrArticle;
     const absolute = path.join(directory, file);
     if (!allowed || !fs.statSync(absolute, { throwIfNoEntry: false })?.isFile()) {

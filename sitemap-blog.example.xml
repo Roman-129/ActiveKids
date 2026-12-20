@@ -3,13 +3,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://example.com/blog/</loc></url>
   <url><loc>https://example.com/blog/futbol</loc></url>
-  <url><loc>https://example.com/blog/futbol/futbol-v-tsentre</loc></url>
   <url><loc>https://example.com/blog/tantsy</loc></url>
-  <url><loc>https://example.com/blog/tantsy/tantsy-v-3-goda</loc></url>
   <url><loc>https://example.com/blog/risovanie</loc></url>
-  <url><loc>https://example.com/blog/risovanie/pervaya-izostudiya</loc></url>
   <url><loc>https://example.com/blog/robototekhnika</loc></url>
+  <url><loc>https://example.com/blog/futbol/futbol-v-tsentre</loc></url>
+  <url><loc>https://example.com/blog/tantsy/tantsy-v-3-goda</loc></url>
+  <url><loc>https://example.com/blog/risovanie/pervaya-izostudiya</loc></url>
   <url><loc>https://example.com/blog/robototekhnika/pervyy-robot</loc></url>
-  <url><loc>https://example.com/blog/byudzhet</loc></url>
-  <url><loc>https://example.com/blog/byudzhet/kruzhki-do-2000</loc></url>
+  <url><loc>https://example.com/blog/kruzhki-do-2000</loc></url>
 </urlset>

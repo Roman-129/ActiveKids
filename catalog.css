@@ -35,7 +35,7 @@
   gap: 8px;
 }
 .home-link {
-  color: var(--teal);
+  color: var(--teal-text);
   font: 15px os;
   width: fit-content;
   min-height: 24px;
@@ -65,7 +65,7 @@
 #remove-term {
   border-radius: 24px;
   background: var(--mint);
-  color: var(--teal);
+  color: var(--teal-text);
   font: 13px/1.3 os;
   padding: 6px 11px;
 }
@@ -87,7 +87,7 @@
 .sort-control {
   position: relative;
   height: 44px;
-  color: var(--teal);
+  color: #111;
 }
 .sort-control select,
 .category-select select {
@@ -102,6 +102,38 @@
 }
 .sort-control select {
   padding-left: 40px;
+  background: transparent;
+  border-color: transparent;
+}
+@supports (appearance: base-select) {
+  .sort-control select,
+  .sort-control select::picker(select) {
+    appearance: base-select;
+  }
+  .sort-control select::picker-icon {
+    display: none;
+  }
+  .sort-control select::picker(select) {
+    border: 0;
+    border-radius: 13px;
+    padding: 4px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 6px 20px #182e2b24;
+  }
+  .sort-control option {
+    padding: 7px 10px;
+    border-radius: 9px;
+  }
+  .sort-control option:checked {
+    background: var(--mint);
+  }
+}
+#catalog select:focus {
+  outline: none;
+}
+#catalog select:focus-visible {
+  box-shadow: inset 0 -2px var(--teal-text);
 }
 .sort-control svg,
 .category-select svg {
@@ -142,7 +174,7 @@
   height: 22px;
 }
 #reset-filters {
-  color: var(--teal);
+  color: var(--teal-text);
   font: 14px os;
   padding: 6px 0;
 }
@@ -207,7 +239,7 @@
   outline-offset: 2px;
 }
 .options label:hover span,
-#catalog select:hover,
+#catalog .category-select select:hover,
 .price-pair label:hover {
   border-color: var(--teal);
 }
@@ -248,7 +280,8 @@
 .price-pair input::-webkit-inner-spin-button {
   appearance: none;
 }
-.price-presets {
+.price-presets,
+.filter-choices {
   display: grid;
   gap: 2px;
   margin-top: 10px;
@@ -267,7 +300,8 @@
 .price-option:hover {
   background: var(--bg);
 }
-.price-option:has(input:checked) {
+.price-option:has(input:checked),
+.trial-option[aria-pressed="true"] {
   background: #fce8e2;
   color: #8e3830;
   font-family: os;
@@ -279,6 +313,18 @@
   height: 14px;
   margin: 0;
   cursor: pointer;
+}
+.trial-option::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 1px solid #898e8b;
+  border-radius: 50%;
+  flex: none;
+}
+.trial-option[aria-pressed="true"]::before {
+  border-color: #ad443a;
+  background: radial-gradient(circle, #ad443a 55%, transparent 60%);
 }
 #price-error {
   color: #96391c;
@@ -433,7 +479,7 @@
   gap: 4px;
   min-height: 34px;
   font: 14px os;
-  color: var(--teal);
+  color: var(--teal-text);
 }
 .more svg {
   width: 16px;
@@ -517,7 +563,7 @@
     border-radius: 13px;
     padding: 0 13px;
     font: 15px os;
-    color: var(--teal);
+    color: var(--teal-text);
     background: var(--mint);
   }
   #toggle-filters[aria-expanded="true"] {
@@ -552,6 +598,8 @@
   #toggle-filters svg { display: none; }
 }
 @media (forced-colors: active) {
+  #catalog select:focus-visible { outline: 2px solid Highlight; }
   .price-option:has(input:checked),
+  .trial-option[aria-pressed="true"],
   .options input:checked + span { outline: 2px solid Highlight; }
 }
