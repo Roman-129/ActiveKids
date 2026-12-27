@@ -2,39 +2,47 @@ import { notFound } from 'next/navigation';
 import { ageLabel, categoryBySlug, categoryPath, countLabel, guidePath, guides, organizationPhoto, organizations,
   price, rating, sectionPath, site } from '../../../lib/content';
 import { Breadcrumbs, liveCatalog, pageMetadata } from '../../../lib/seo';
+import { activities } from '../../../lib/catalog-data';
 import { pagePath } from '../../../lib/site-paths';
 import { Icon } from '../../components/Icons';
 import { Picture } from '../../components/Picture';
 import { ReturnLink } from '../ReturnLink';
+import { ActivityProfile } from '../ActivityProfile';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
-export function generateStaticParams() { return organizations.map(({ slug }) => ({ slug })); }
+export function generateStaticParams() { return [...activities, ...organizations].map(({ slug }) => ({ slug })); }
 
-async function load(params: Props['params']) {
-  const { slug } = await params;
+function loadDemo(slug: string) {
   const organization = organizations.find((entry) => entry.slug === slug);
   if (!organization) notFound();
   return organization;
 }
 
 export async function generateMetadata({ params }: Props) {
-  const organization = await load(params);
+  const { slug } = await params;
+  const entry = activities.find((item) => item.slug === slug);
+  if (entry) return pageMetadata({ path: sectionPath(entry.slug),
+    title: `${entry.activity} · ${entry.name} · ${entry.address} · АктивКидс`,
+    description: [entry.description, entry.name, entry.address, ...entry.ageTexts].filter(Boolean).join(' '), index: false });
+  const organization = loadDemo(slug);
   const photo = organizationPhoto(organization);
   return pageMetadata({ path: sectionPath(organization.slug), title: `${organization.name} — ${organization.focus} в Йошкар-Оле · АктивКидс`,
     description: `${organization.description} ${organization.district}, ${organization.schedule}. ${price(organization.monthlyPriceRub)}`,
-    photo: photo.source, photoAlt: photo.alt, index: liveCatalog });
+    photo: photo.source, photoAlt: photo.alt, index: liveCatalog && organization.published && !organization.demo });
 }
 
 export default async function SectionPage({ params }: Props) {
-  const organization = await load(params);
+  const { slug } = await params;
+  const entry = activities.find((item) => item.slug === slug);
+  if (entry) return <ActivityProfile entry={entry} />;
+  const organization = loadDemo(slug);
   const category = categoryBySlug(organization.category);
   if (!category) notFound();
   const score = rating(organization);
   const scheduleSplit = organization.schedule.lastIndexOf(', ');
   const days = scheduleSplit < 0 ? organization.schedule : organization.schedule.slice(0, scheduleSplit);
   const hours = scheduleSplit < 0 ? '' : organization.schedule.slice(scheduleSplit + 2);
-  const related = organizations.filter((section) => section.category === category.slug && section.slug !== organization.slug).slice(0, 3);
 
   return <main id="profile">
     <ReturnLink slug={organization.slug} category={category.slug} guideLinks={Object.fromEntries(guides
@@ -50,6 +58,7 @@ export default async function SectionPage({ params }: Props) {
               <span id="review-count">{countLabel(organization.reviews.length, ['отзыв', 'отзыва', 'отзывов'])}</span></a>}
           </div>
           <h1 id="org-title">{organization.name}</h1><p id="focus">{organization.focus}</p>
+          {organization.demo && <p className="demo">Демонстрационная карточка. Сведения приведены для примера.</p>}
           <div className="facts"><span><Icon name="users" /><span id="age-range">{ageLabel(organization.minAge, organization.maxAge)}</span></span>
             <span><Icon name="pin" /><span id="district">{organization.district}</span></span></div>
           <div className="fee"><strong id="monthly">{price(organization.monthlyPriceRub)}</strong>
@@ -86,11 +95,6 @@ export default async function SectionPage({ params }: Props) {
           <p>{review.text}</p>
         </article>)}</div>
       </section>}
-      {!!related.length && <section className="related"><h2>Похожие занятия</h2><div id="alternatives">{related.map((item) =>
-        <a className="alternative" href={pagePath(sectionPath(item.slug))} key={item.slug}>
-          <Picture {...organizationPhoto(item)} sizes="(max-width: 600px) 100vw, 33vw" />
-          <div><h3>{item.name}</h3><p>{ageLabel(item.minAge, item.maxAge)} · {item.district}</p><strong>{price(item.monthlyPriceRub)}</strong></div>
-        </a>)}</div></section>}
     </div>
   </main>;
 }

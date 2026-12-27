@@ -1,11 +1,15 @@
 const assert = require('node:assert/strict');
 const sharp = require('sharp');
 const site = require('../data.js');
+const categories = require('../lib/catalog-categories.json');
+const activities = require('../lib/catalog-activities.json');
 
 const base = process.env.CHECK_URL || 'http://127.0.0.1:3000';
 const origin = process.env.SITE_URL;
 const pathFor = (guide) => `/blog/${guide.topic ? guide.topic + '/' : ''}${guide.slug}`;
-const includesText = (html, text) => html.includes(text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;'));
+const escaped = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;')
+  .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const includesText = (html, text) => html.includes(escaped(text));
 
 async function request(path, status) {
   const response = await fetch(new URL(path, base), { redirect: 'manual' });
@@ -14,12 +18,33 @@ async function request(path, status) {
 }
 
 async function check() {
+  assert.equal(categories.length, 10);
+  assert.equal(categories.flatMap((category) => category.subcategories).length, 36);
+  assert.equal(new Set(activities.map((activity) => activity.slug)).size, activities.length);
+  for (const { listing, sources, website, slug } of activities) {
+    assert.ok(sources.length, slug);
+    for (const link of [...sources, ...(website ? [website] : [])]) assert.match(new URL(link).protocol, /^https?:$/);
+    for (const [parent, children] of Object.entries(listing)) {
+      const category = categories.find(({ slug }) => slug === parent);
+      assert.ok(category && children.every((child) => category.subcategories.some(({ slug }) => slug === child)), slug);
+    }
+  }
+  const legacy = { futbol: ['sport', 'futbol'], shakhmaty: ['shakhmaty-i-logika', 'shakhmaty'],
+    penie: ['muzyka-i-vokal', 'vokal'], robototekhnika: ['programmirovanie', 'robototekhnika'] };
+  const directories = categories.map(({ slug }) => [slug, slug]);
+  const [first] = activities;
   const pages = [
-    { path: '/', text: 'Найдите подходящее занятие', link: '/catalog/futbol' },
-    { path: '/catalog', text: 'Круто', link: '/sections/kruto?from=catalog' },
+    { path: '/', text: 'Найдите подходящее занятие', link: '/catalog/sport' },
+    { path: '/catalog', text: first.activity, link: `/sections/${first.slug}?from=catalog` },
     { path: '/blog', text: 'Три кружка до 2 000 ₽ в месяц', link: '/blog/kruzhki-do-2000' },
-    ...site.categories.map((category) => ({ path: `/catalog/${category.slug}`, text: `${category.name} в Йошкар-Оле`,
-      link: `/sections/${site.organizations.find((item) => item.category === category.slug).slug}?` })),
+    ...[...directories, ...Object.entries(legacy).map(([slug, keys]) => [slug, ...keys])]
+      .map(([slug, parent, child]) => {
+        const category = categories.find((item) => item.slug === parent);
+        const activity = activities.find((item) => item.listing[parent] && (!child || item.listing[parent].includes(child)));
+        return { path: `/catalog/${slug}`, text: `${category.name} в Йошкар-Оле`,
+          link: `/sections/${activity.slug}?` };
+      }),
+    ...activities.map((activity) => ({ path: `/sections/${activity.slug}`, text: activity.activity, link: activity.sources[0] })),
     ...site.organizations.map((organization) => ({ path: `/sections/${organization.slug}`, text: organization.description,
       link: `/catalog/${organization.category}` })),
     ...site.blogTopics.map((topic) => ({ path: `/blog/${topic.slug}`, text: topic.intro,
@@ -46,7 +71,8 @@ async function check() {
       }
     }
     assert.ok(includesText(body, text), `${path} · текст в HTML`);
-    assert.ok(body.includes(`href="${link}`), `${path} · ссылка ${link}`);
+    assert.ok(body.includes(`href="${escaped(link)}`), `${path} · ссылка ${link}`);
+    if (path === '/catalog') assert.doesNotMatch(body, /href="\/sections\/kruto/);
     titles.add(body.match(/<title>([^<]+)<\/title>/)?.[1]);
     descriptions.add(body.match(/<meta name="description" content="([^"]+)"/)?.[1]);
     assert.match(body, /<meta name="robots" content="noindex, follow"/, path);

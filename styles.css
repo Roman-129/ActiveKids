@@ -404,6 +404,13 @@ h2 {
   gap: 16px;
   margin-top: 23px;
 }
+@media (min-width: 1024px) {
+  .home-shell .cats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .home-shell .cat-icon { width: 76px; height: 76px; }
+}
+@media (max-width: 767px) {
+  .home-shell .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .cat {
   position: relative;
   display: flex;
@@ -456,6 +463,14 @@ h2 {
 .cat:nth-child(3n) .cat-icon {
   background: #fff0d9;
   color: #552d0c;
+}
+.home-shell .cat[href*="/sport"] .cat-icon {
+  background: #cff8f6;
+  color: #008988;
+}
+.home-shell .cat[href*="/tantsy"] .cat-icon {
+  background: #ffe6e0;
+  color: #c34440;
 }
 .cat-arrow {
   position: absolute;

@@ -395,6 +395,30 @@
   padding: 15px 16px 12px;
   flex: 1;
 }
+.activity-card .org-body {
+  padding-top: 18px;
+}
+.activity-category {
+  color: var(--teal-text);
+  font: 13px/1.4 os;
+  margin-bottom: 8px;
+}
+.activity-price,
+.filter-note {
+  color: var(--muted);
+  font: 13px/1.4 om;
+}
+.filter-note { margin: 0 0 8px; }
+#refine fieldset:disabled .price-option,
+#refine fieldset:disabled .price-pair,
+.subcategory-filter .price-option:has(input:disabled) {
+  color: var(--muted);
+  opacity: .7;
+  cursor: default;
+  background: transparent;
+}
+.subcategory-filter input { accent-color: var(--teal); }
+.subcategory-count { color: var(--muted); margin-left: 2px; }
 .org-title, .org-bottom {
   justify-content: space-between;
 }

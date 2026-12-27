@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { publicMode, site } from '../../lib/content';
+import { site } from '../../lib/content';
 import { pagePath } from '../../lib/site-paths';
 
 export function Brand({ href = '/' }: { href?: string }) {
@@ -21,7 +21,7 @@ export function Frame({ children, home = false }: { children: ReactNode; home?: 
       </svg>{site.city}
     </div></header>
     {children}
-    <footer><Brand href={home ? '#top' : '/'} /><span>{publicMode ? 'Секции и кружки в Йошкар-Оле' : 'Демонстрационный макет. Все данные секций вымышлены.'}</span>
+    <footer><Brand href={home ? '#top' : '/'} /><span>Секции и кружки в Йошкар-Оле</span>
       <a href="#top" className="up">Наверх ↑</a></footer>
   </div>;
 }

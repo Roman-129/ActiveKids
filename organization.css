@@ -321,6 +321,30 @@
   font: 16px os;
   color: var(--teal-text);
 }
+.activity-profile .summary { margin-bottom: 20px; }
+.summary .demo { margin-bottom: 12px; }
+.activity-subcategories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px;
+}
+.activity-subcategories a {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--teal-text);
+  padding: 5px 10px;
+  font: 14px os;
+}
+.activity-sources {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.activity-sources a { color: var(--teal-text); text-decoration: underline; }
+.activity-sources svg { width: 16px; height: 16px; vertical-align: middle; }
+.activity-alternative { padding: 14px; }
+.activity-profile #org-title { overflow-wrap: anywhere; }
 @media (max-width: 1020px) {
   .intro, .profile-columns {
     grid-template-columns: minmax(0, 1.35fr) minmax(325px, 1fr);

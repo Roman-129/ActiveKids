@@ -1,5 +1,6 @@
-import { ageLabel, categoryBySlug, guides, guidePath, matchesAge, organizations, site } from '../lib/content';
-import { ageOptions } from '../lib/catalog-format';
+import { ageLabel, categoryBySlug, guides, guidePath } from '../lib/content';
+import { activities } from '../lib/catalog-data';
+import { activityMatchesAge, ageOptions, catalogCategories } from '../lib/catalog-format';
 import { liveBlog, liveCatalog, pageMetadata } from '../lib/seo';
 import { pagePath } from '../lib/site-paths';
 import { Frame } from './components/Frame';
@@ -13,9 +14,10 @@ export const metadata = pageMetadata({ path: '/', title: 'Кружки и сек
   index: liveCatalog || liveBlog });
 
 export default function HomePage() {
-  const tiles = site.categories.map((category) => ({ slug: category.slug, label: category.name,
-    aliases: category.aliases, countForms: category.countForms, icon: categoryIcons[category.slug] || <Icon name="users" className="cat-icon" />,
-    counts: [0, ...ageOptions].map((age) => organizations.filter((organization) => organization.category === category.slug && matchesAge(organization, age)).length),
+  const tiles = catalogCategories.map((category) => ({ slug: category.slug, label: category.name,
+    icon: categoryIcons[category.icon],
+    counts: [0, ...ageOptions].map((age) => activities.filter((activity) =>
+      Object.hasOwn(activity.listing, category.slug) && activityMatchesAge(activity, age)).length),
   }));
   return <Frame home><main>
     <HomeSearch tiles={tiles} />

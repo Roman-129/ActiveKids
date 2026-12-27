@@ -1,0 +1,309 @@
+[
+  {
+    "slug": "sport",
+    "name": "Спорт",
+    "icon": "futbol",
+    "aliases": [
+      "спорт",
+      "спортивные секции"
+    ],
+    "subcategories": [
+      {
+        "slug": "futbol",
+        "name": "Футбол",
+        "aliases": [
+          "футболу",
+          "футбольная секция"
+        ]
+      },
+      {
+        "slug": "plavanie",
+        "name": "Плавание",
+        "aliases": [
+          "плаванию",
+          "бассейн"
+        ]
+      },
+      {
+        "slug": "gimnastika",
+        "name": "Гимнастика",
+        "aliases": []
+      },
+      {
+        "slug": "khokkey",
+        "name": "Хоккей",
+        "aliases": []
+      },
+      {
+        "slug": "figurnoe-katanie",
+        "name": "Фигурное катание",
+        "aliases": []
+      },
+      {
+        "slug": "legkaya-atletika",
+        "name": "Лёгкая атлетика",
+        "aliases": []
+      },
+      {
+        "slug": "basketbol",
+        "name": "Баскетбол",
+        "aliases": []
+      },
+      {
+        "slug": "voleybol",
+        "name": "Волейбол",
+        "aliases": [
+          "волейболу"
+        ]
+      },
+      {
+        "slug": "akrobatika",
+        "name": "Акробатика",
+        "aliases": []
+      },
+      {
+        "slug": "regbi",
+        "name": "Регби",
+        "aliases": [
+          "рэгби"
+        ]
+      },
+      {
+        "slug": "drugie-vidy-sporta",
+        "name": "Другие виды спорта",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "slug": "edinoborstva",
+    "name": "Единоборства",
+    "icon": "glove",
+    "aliases": [],
+    "subcategories": [
+      {
+        "slug": "greko-rimskaya-borba",
+        "name": "Греко-римская борьба",
+        "aliases": []
+      },
+      {
+        "slug": "dzyudo",
+        "name": "Дзюдо",
+        "aliases": []
+      },
+      {
+        "slug": "sambo",
+        "name": "Самбо",
+        "aliases": []
+      },
+      {
+        "slug": "karate",
+        "name": "Карате",
+        "aliases": []
+      },
+      {
+        "slug": "tkhekvondo",
+        "name": "Тхэквондо",
+        "aliases": []
+      },
+      {
+        "slug": "aykido",
+        "name": "Айкидо",
+        "aliases": []
+      },
+      {
+        "slug": "smeshannye-edinoborstva",
+        "name": "Смешанные единоборства",
+        "aliases": [
+          "смешаные единаборства"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tantsy",
+    "name": "Танцы",
+    "icon": "tantsy",
+    "aliases": [
+      "танцам",
+      "танец"
+    ],
+    "subcategories": [
+      {
+        "slug": "obshchie-tantsy",
+        "name": "Танцы",
+        "aliases": []
+      },
+      {
+        "slug": "khoreografiya",
+        "name": "Хореография",
+        "aliases": []
+      },
+      {
+        "slug": "narodnye-tantsy",
+        "name": "Народные танцы",
+        "aliases": []
+      },
+      {
+        "slug": "sovremennye-tantsy",
+        "name": "Современные танцы",
+        "aliases": [
+          "хип-хоп"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "muzyka-i-vokal",
+    "name": "Музыка и вокал",
+    "icon": "penie",
+    "aliases": [
+      "музыка"
+    ],
+    "subcategories": [
+      {
+        "slug": "vokal",
+        "name": "Вокал",
+        "aliases": [
+          "пение",
+          "пению"
+        ]
+      },
+      {
+        "slug": "instrumenty",
+        "name": "Игра на инструментах",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "slug": "risovanie",
+    "name": "Рисование",
+    "icon": "risovanie",
+    "aliases": [
+      "рисованию",
+      "рисовать",
+      "живопись",
+      "изо",
+      "изостудия",
+      "рисунок"
+    ],
+    "subcategories": [
+      {
+        "slug": "obshchee-risovanie",
+        "name": "Рисование",
+        "aliases": []
+      },
+      {
+        "slug": "izo-dlya-doshkolnikov",
+        "name": "ИЗО для дошкольников",
+        "aliases": []
+      },
+      {
+        "slug": "lepka",
+        "name": "Лепка",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "slug": "shakhmaty-i-logika",
+    "name": "Шахматы и логика",
+    "icon": "shakhmaty",
+    "aliases": [],
+    "subcategories": [
+      {
+        "slug": "shakhmaty",
+        "name": "Шахматы",
+        "aliases": [
+          "шахматный клуб"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "rannee-razvitie",
+    "name": "Раннее развитие",
+    "icon": "puzzle",
+    "aliases": [],
+    "subcategories": [
+      {
+        "slug": "gruppy-rannego-razvitiya",
+        "name": "Раннее развитие",
+        "aliases": []
+      },
+      {
+        "slug": "podgotovka-k-shkole",
+        "name": "Подготовка к школе",
+        "aliases": []
+      },
+      {
+        "slug": "logopediya",
+        "name": "Логопедия",
+        "aliases": [
+          "логопед"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "teatr-i-media",
+    "name": "Театр и медиа",
+    "icon": "theater",
+    "aliases": [
+      "театр",
+      "медиа"
+    ],
+    "subcategories": []
+  },
+  {
+    "slug": "programmirovanie",
+    "name": "Программирование",
+    "icon": "code",
+    "aliases": [],
+    "subcategories": [
+      {
+        "slug": "osnovy-programmirovaniya",
+        "name": "Программирование",
+        "aliases": [
+          "програмирование"
+        ]
+      },
+      {
+        "slug": "robototekhnika",
+        "name": "Робототехника",
+        "aliases": [
+          "робот",
+          "роботы",
+          "роботика",
+          "конструирование"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shkolnye-predmety",
+    "name": "Школьные предметы",
+    "icon": "book",
+    "aliases": [],
+    "subcategories": [
+      {
+        "slug": "inostrannye-yazyki",
+        "name": "Иностранные языки",
+        "aliases": [
+          "иностранные яхыки"
+        ]
+      },
+      {
+        "slug": "chtenie-i-pismo",
+        "name": "Чтение и письмо",
+        "aliases": []
+      },
+      {
+        "slug": "matematika",
+        "name": "Математика",
+        "aliases": []
+      }
+    ]
+  }
+]

@@ -1,4 +1,11 @@
-import type { AgeRange, Category, Organization } from './content';
+import type { AgeRange } from './content';
+import type { Activity, CatalogCategory } from './catalog-data';
+import categoryData from './catalog-categories.json';
+
+export const catalogCategories: CatalogCategory[] = categoryData;
+export const legacySubcategories = {
+  futbol: 'futbol', shakhmaty: 'shakhmaty', penie: 'vokal', robototekhnika: 'robototekhnika',
+};
 
 export const ageOptions = Array.from({ length: 9 }, (_, i) => i + 2);
 export const matchesAge = ({ minAge, maxAge }: AgeRange, age: number) => !age ||
@@ -8,23 +15,38 @@ export const ageLabel = (min?: number, max = min) => min == null || max == null 
 export const normalize = (value: string) => value.trim().toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ');
 export const categoryPath = (category: string) => `/catalog/${category}`;
 export const sectionPath = (organization: string) => `/sections/${organization}`;
-export const filterKeys = ['category', 'age', 'q', 'min', 'max', 'trial', 'sort'] as const;
+export const filterKeys = ['category', 'subcategory', 'age', 'q'] as const;
 export type Filters = Partial<Record<(typeof filterKeys)[number], string>>;
+export type ActivityRow = Pick<Activity, 'slug' | 'name' | 'activity' | 'address' | 'listing' | 'ages' | 'ageTexts'>;
 
-function validPrice(value: string | null) {
-  return value && /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) ? value : '';
+export function catalogSelection(slug: string): Filters {
+  if (catalogCategories.some((item) => item.slug === slug)) return { category: slug };
+  const subcategory = legacySubcategories[slug as keyof typeof legacySubcategories];
+  const parent = catalogCategories.find((item) => item.subcategories.some((sub) => sub.slug === subcategory));
+  return parent ? { category: parent.slug, subcategory } : {};
 }
 
-export function parseFilters(params: URLSearchParams, categories: Category[], fallbackCategory = ''): Filters {
-  const category = params.get('category') ?? fallbackCategory;
+export function lookupInterest(query: string): Filters {
+  if (!query) return {};
+  const term = normalize(query);
+  for (const category of catalogCategories) {
+    if ([category.name, ...category.aliases].some((alias) => normalize(alias) === term)) return { category: category.slug };
+    const sub = category.subcategories.find((item) => [item.name, ...item.aliases].some((alias) => normalize(alias) === term));
+    if (sub) return { category: category.slug, subcategory: sub.slug };
+  }
+  return {};
+}
+
+export function parseFilters(params: URLSearchParams, initial: Filters): Filters {
+  const requested = params.get('category');
+  const selection = requested === null ? initial : catalogSelection(requested);
+  const category = catalogCategories.find((item) => item.slug === selection.category);
+  const subcategories = (params.get('subcategory') ?? selection.subcategory ?? '').split(',');
+  const validSubcategories = category?.subcategories.filter((sub) => subcategories.includes(sub.slug)) ?? [];
   const age = params.get('age') || '';
-  const trial = params.get('trial') || '';
-  const sort = params.get('sort') || '';
   return {
-    category: categories.some((item) => item.slug === category) ? category : '',
+    category: selection.category, subcategory: validSubcategories.map((sub) => sub.slug).join(','),
     age: ageOptions.includes(Number(age)) ? age : '', q: (params.get('q') || '').slice(0, 120),
-    min: validPrice(params.get('min')), max: validPrice(params.get('max')),
-    trial: ['yes', 'no'].includes(trial) ? trial : '', sort: ['low', 'high', 'popular', 'rating'].includes(sort) ? sort : '',
   };
 }
 
@@ -34,27 +56,46 @@ export function filterParams(filters: Filters) {
   return params;
 }
 
-export function getResults<T extends Pick<Organization, 'name' | 'district' | 'category' | 'minAge' | 'maxAge' | 'monthlyPriceRub' | 'freeTrial'> &
-  { reviewCount: number; ratingValue: number }>(
-  filters: Filters, rows: T[], categories: Category[],
-) {
-  const query = normalize(filters.q || '');
-  const exact = categories.find((category) => category.aliases.includes(query));
-  const results = rows.filter((organization) => {
-    const category = categories.find((entry) => entry.slug === organization.category);
-    const matchesQuery = !query || (exact ? exact.slug === organization.category : query.split(' ').every((word) =>
-      normalize([organization.name, organization.district, ...(category?.aliases || [])].join(' ')).includes(word)));
-    return matchesQuery && matchesAge(organization, Number(filters.age) || 0) &&
-      (!filters.category || filters.category === organization.category) &&
-      (!filters.min || organization.monthlyPriceRub >= Number(filters.min)) &&
-      (!filters.max || organization.monthlyPriceRub <= Number(filters.max)) &&
-      (!filters.trial || organization.freeTrial === (filters.trial === 'yes'));
+export function activityMatchesAge({ ages }: Pick<Activity, 'ages'>, age: number) {
+  return !age || !ages.length || ages.some(([min, max]) => min <= age && (max === null || age <= max));
+}
+
+export function activityAgeText({ ages, ageTexts }: Pick<Activity, 'ages' | 'ageTexts'>) {
+  return ages.length ? ageTexts.join(' · ') : 'Возраст уточняйте';
+}
+
+export function getCatalogResults(filters: Filters, rows: ActivityRow[]) {
+  const age = Number(filters.age);
+  const term = normalize(filters.q || '');
+  const exact = lookupInterest(term);
+  const words = term.split(' ').filter(Boolean);
+  const relevant = rows.filter((row) => {
+    if (!activityMatchesAge(row, age)) return false;
+    if (filters.category && !Object.hasOwn(row.listing, filters.category)) return false;
+    if (!words.length) return true;
+    if (exact.category) {
+      const subcategories = row.listing[exact.category];
+      return !!subcategories && (!exact.subcategory || subcategories.includes(exact.subcategory));
+    }
+    const labels = catalogCategories.flatMap((category) => {
+      const subcategories = row.listing[category.slug];
+      if (!subcategories) return [];
+      return [category.name, ...category.aliases, ...category.subcategories
+        .filter((sub) => subcategories.includes(sub.slug)).flatMap((sub) => [sub.name, ...sub.aliases])];
+    });
+    const haystack = normalize([row.name, row.activity, row.address, ...labels].join(' '));
+    return words.every((word) => haystack.includes(word));
   });
-  if (filters.sort === 'low') results.sort((a, b) => a.monthlyPriceRub - b.monthlyPriceRub);
-  if (filters.sort === 'high') results.sort((a, b) => b.monthlyPriceRub - a.monthlyPriceRub);
-  if (filters.sort === 'popular') results.sort((a, b) => b.reviewCount - a.reviewCount);
-  if (filters.sort === 'rating') results.sort((a, b) => b.ratingValue - a.ratingValue || b.reviewCount - a.reviewCount);
-  return results;
+
+  // Подсчёт учитывает возраст и поиск, но позволяет сравнить все подкатегории.
+  const category = catalogCategories.find((item) => item.slug === filters.category);
+  const counts = Object.fromEntries(category?.subcategories.map(({ slug }) =>
+    [slug, relevant.filter((row) => row.listing[category.slug]?.includes(slug)).length]) ?? []);
+  const selected = filters.subcategory?.split(',').filter(Boolean) ?? [];
+  const visible = selected.length && category ? relevant.filter((row) =>
+    row.listing[category.slug]?.some((slug) => selected.includes(slug))) : relevant;
+
+  return { counts, visible: visible.sort((a, b) => Number(!a.ages.length) - Number(!b.ages.length)) };
 }
 
 export const price = (amount: number) => amount ? `${amount.toLocaleString('ru-RU')} ₽/мес.` : 'Бесплатно';
