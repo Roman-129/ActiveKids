@@ -178,9 +178,10 @@
   },
   {
     "slug": "risovanie",
-    "name": "Рисование",
+    "name": "Рисование и творчество",
     "icon": "risovanie",
     "aliases": [
+      "рисование",
       "рисованию",
       "рисовать",
       "живопись",
@@ -258,9 +259,9 @@
   },
   {
     "slug": "programmirovanie",
-    "name": "Программирование",
+    "name": "Программирование и робототехника",
     "icon": "code",
-    "aliases": [],
+    "aliases": ["программирование"],
     "subcategories": [
       {
         "slug": "osnovy-programmirovaniya",

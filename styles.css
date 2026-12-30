@@ -819,6 +819,14 @@ dialog .back {
     max-width: 692px;
     margin-inline: auto;
   }
+  @media (min-width: 1024px) {
+    .home-shell .cats,
+    .home-shell .category-heading {
+      max-width: none;
+    }
+    .home-shell .cat { padding-inline: 14px 8px; }
+    .home-shell .cat h3 { font-size: 16px; }
+  }
   .copy p {
     font-size: 17px;
   }
@@ -993,6 +1001,9 @@ dialog .back {
     font-size: clamp(15px, 4.5vw, 18px);
     margin: 18px 0 4px;
   }
+  .home-shell .cat h3 {
+    font-size: clamp(13px, 4vw, 18px);
+  }
   .count {
     font-size: 14px;
   }
@@ -1104,6 +1115,9 @@ dialog .back {
   }
   .cat {
     padding-left: 12px;
+  }
+  .home-shell .cat {
+    padding-left: 8px;
   }
   .story h3 {
     font-size: 21px;

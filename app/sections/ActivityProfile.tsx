@@ -3,9 +3,14 @@ import { activityAgeText, catalogCategories, categoryPath, sectionPath } from '.
 import { Breadcrumbs } from '../../lib/seo';
 import { pagePath } from '../../lib/site-paths';
 import { Icon } from '../components/Icons';
-import { ReturnLink } from './ReturnLink';
+import { ReturnLink, OrganizationLink } from './ReturnLink';
+import center from '../../lib/multiskill.json';
+import { activityCover } from '../../lib/catalog-covers';
+import { CatalogCover } from '../components/CatalogCover';
 
 export function ActivityProfile({ entry }: { entry: Activity }) {
+  const cover = activityCover(entry);
+  const hasProfile = center.lessons.some(item => item.slug === entry.slug);
   const category = catalogCategories.find((item) => Object.hasOwn(entry.listing, item.slug));
   if (!category) return null;
   const tags = entry.listing[category.slug] ?? [];
@@ -18,16 +23,19 @@ export function ActivityProfile({ entry }: { entry: Activity }) {
     <ReturnLink slug={entry.slug} category={category.slug} guideLinks={{}} />
     <Breadcrumbs items={[{ name: 'Каталог', path: '/catalog' }, { name: category.name, path: categoryPath(category.slug) },
       { name: entry.activity, path: sectionPath(entry.slug) }]} />
-    <section className="summary" aria-labelledby="org-title">
+    <div className={cover ? 'activity-intro' : undefined}>
+      {cover && <figure className="activity-cover"><CatalogCover cover={cover} priority detail /></figure>}
+      <section className="summary" aria-labelledby="org-title">
       <div className="summary-top"><a id="category-link" href={pagePath(categoryPath(category.slug))}>{category.name}</a></div>
       <h1 id="org-title">{entry.activity}</h1>
-      <p id="focus">{entry.name}</p>
+      <p id="focus">{hasProfile ? <OrganizationLink slug={entry.slug} name={entry.name} /> : entry.name}</p>
       {!!subcategories.length && <div className="activity-subcategories" aria-label="Подкатегории">
         {subcategories.map(({ slug, name }) => <a href={pagePath(categoryPath(category.slug) + '#subcategory=' + slug)} key={slug}>{name}</a>)}
       </div>}
       <div className="facts"><span><Icon name="users" /><span id="age-range">{activityAgeText(entry)}</span></span></div>
       {entry.website && <a className="btn jump" href={entry.website}>На сайт организатора <Icon name="diagonal" /></a>}
-    </section>
+      </section>
+    </div>
     <div className="profile-columns">
       <section className="program panel"><h2>О занятии</h2>
         {entry.description && <p id="description">{entry.description}</p>}

@@ -1,0 +1,191 @@
+{
+  "name": "Multiskill",
+  "description": "Центр физического и творческого развития",
+  "website": "https://vk.com/multiskill_yo",
+  "branches": [
+    {
+      "id": "V",
+      "city": "Йошкар-Ола",
+      "address": "Воскресенский проспект, 9В",
+      "phone": "+7 (8362) 23-26-33",
+      "photo": "V1",
+      "source": "https://mari.bebeshka.info/yoshkar-ola/multiskill-1190242/"
+    },
+    {
+      "id": "M",
+      "city": "Йошкар-Ола",
+      "address": "ул. Машиностроителей, 11, 2-й этаж",
+      "phone": "+7 (8362) 23-26-30",
+      "photo": "M1",
+      "source": "https://mari.bebeshka.info/yoshkar-ola/multiskill-1190242/"
+    },
+    {
+      "id": "K",
+      "city": "Йошкар-Ола",
+      "address": "ул. Йывана Кырли, 27",
+      "phone": "",
+      "photo": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001119361169"
+    }
+  ],
+  "lessons": [
+    {
+      "slug": "multiskill-55872r",
+      "branch": "V",
+      "activity": "Детский фитнес",
+      "category": "sport",
+      "age": "3–4 года",
+      "description": "Общая физическая подготовка в младшей группе.",
+      "program": "",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001075199219/tab/prices",
+      "date": ""
+    },
+    {
+      "slug": "multiskill-1hpfmhb",
+      "branch": "V",
+      "activity": "Ниндзя",
+      "category": "sport",
+      "age": "4–13 лет, по группам",
+      "description": "Физическая подготовка и упражнения на координацию для детей.",
+      "program": "",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001075199219/tab/prices",
+      "date": ""
+    },
+    {
+      "slug": "multiskill-1ldzcdg",
+      "branch": "M",
+      "activity": "Ниндзя",
+      "category": "sport",
+      "age": "4–13 лет, по группам",
+      "description": "Детские тренировки на силу и координацию.",
+      "program": "",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001100220609/tab/prices",
+      "date": ""
+    },
+    {
+      "slug": "multiskill-11wd440",
+      "branch": "M",
+      "activity": "Нейрофитнес",
+      "category": "sport",
+      "age": "5–6 лет и от 7 лет",
+      "description": "Двигательные упражнения на координацию.",
+      "program": "",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001100220609/tab/prices",
+      "date": ""
+    },
+    {
+      "slug": "multiskill-ad3doh",
+      "branch": "M",
+      "activity": "Хип-хоп",
+      "category": "tantsy",
+      "age": "5–12 лет, по группам",
+      "description": "Современные танцы в возрастных группах.",
+      "program": "",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001100220609/tab/prices",
+      "date": ""
+    },
+    {
+      "slug": "multiskill-1p59xqi",
+      "branch": "V",
+      "activity": "Хип-хоп",
+      "category": "tantsy",
+      "age": "5–11 лет, по группам",
+      "description": "Современные танцы в младшей и школьной группах.",
+      "program": "Базовые шаги, танцевальные комбинации и импровизация под музыку.",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001075199219/tab/prices",
+      "date": ""
+    },
+    {
+      "slug": "multiskill-1wx6bo5",
+      "branch": "V",
+      "activity": "Арт-студия",
+      "category": "risovanie",
+      "age": "5–10 лет, по группам",
+      "description": "Занятия изобразительным творчеством в дошкольной и школьной группах.",
+      "program": "",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001075199219/tab/prices",
+      "date": ""
+    },
+    {
+      "slug": "multiskill-468vmg",
+      "branch": "K",
+      "activity": "Занятия в центре развития",
+      "category": "rannee-razvitie",
+      "age": "Дети, возраст по группе",
+      "description": "Занятия физического и творческого развития на третьей площадке центра.",
+      "program": "",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001119361169",
+      "date": ""
+    },
+    {
+      "slug": "multiskill-1m2n7b0",
+      "branch": "M",
+      "activity": "Логоритмика",
+      "category": "rannee-razvitie",
+      "age": "3–5 лет, по группам",
+      "description": "Речевые и двигательные упражнения под ритм.",
+      "program": "",
+      "teacher": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001100220609/tab/prices",
+      "date": ""
+    }
+  ],
+  "groups": [
+    {
+      "id": "V-1",
+      "slug": "multiskill-1p59xqi",
+      "min": 5,
+      "max": 6,
+      "schedule": "",
+      "minutes": "",
+      "price": "",
+      "period": "",
+      "trial": "",
+      "teacher": "",
+      "date": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001075199219/tab/prices",
+      "general": false,
+      "priceNote": "В прайсе от 20.02.2025 указано 400 ₽. Уточните актуальную цену и период оплаты."
+    },
+    {
+      "id": "V-2",
+      "slug": "multiskill-1p59xqi",
+      "min": 7,
+      "max": 11,
+      "schedule": "",
+      "minutes": "",
+      "price": "",
+      "period": "",
+      "trial": "",
+      "teacher": "",
+      "date": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001075199219/tab/prices",
+      "general": false,
+      "priceNote": "В прайсе от 20.02.2025 указано 400 ₽. Уточните актуальную цену и период оплаты."
+    },
+    {
+      "id": "M-1",
+      "slug": "multiskill-ad3doh",
+      "min": 5,
+      "max": 12,
+      "schedule": "",
+      "minutes": "",
+      "price": "",
+      "period": "",
+      "trial": "",
+      "teacher": "",
+      "date": "",
+      "source": "https://2gis.ru/yoshkarola/firm/70000001100220609/tab/prices",
+      "general": true,
+      "priceNote": ""
+    }
+  ]
+}

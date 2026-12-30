@@ -5,11 +5,14 @@ import { activityAgeText, ageLabel, ageOptions, catalogCategories, countLabel, f
   sectionPath, type ActivityRow, type Filters } from '../../lib/catalog-format';
 import { pagePath } from '../../lib/site-paths';
 import { Icon } from '../components/Icons';
+import { activityCover } from '../../lib/catalog-covers';
+import { CatalogCover } from '../components/CatalogCover';
 
 const emptyFilters: Filters = {};
 const prices = ['Бесплатно', 'До 1 500 ₽', '1 500–2 000 ₽', '2 000–2 500 ₽', '2 500–3 000 ₽', 'От 3 000 ₽'];
 
-function CatalogCard({ row, options }: { row: ActivityRow; options: string }) {
+function CatalogCard({ row, options, priority }: { row: ActivityRow; options: string; priority: boolean }) {
+  const cover = activityCover(row);
   const query = new URLSearchParams(options);
   query.set('from', 'catalog');
   const labels = catalogCategories.flatMap((category) => {
@@ -18,10 +21,13 @@ function CatalogCard({ row, options }: { row: ActivityRow; options: string }) {
     return slugs.length ? category.subcategories.filter((sub) => slugs.includes(sub.slug)).map((sub) => sub.name) : [category.name];
   });
   return <article className="org-card activity-card" id={`org-${row.slug}`}>
+    {cover && <div className="org-photo"><CatalogCover cover={cover} priority={priority} /></div>}
     <div className="org-body">
       <p className="activity-category">{labels.join(' · ')}</p>
       <h2>{row.activity}</h2>
-      <p className="org-summary">{row.name}</p>
+      <p className="org-summary">{row.name === 'Multiskill'
+        ? <a href={pagePath('/organizations/multiskill') + '?' + query + '&origin=' + row.slug + '&lesson=' + row.slug}>{row.name}</a>
+        : row.name}</p>
       <div className="org-tags"><span className={row.ages.length ? 'org-age' : 'org-trial unavailable'}>{activityAgeText(row)}</span></div>
       {row.address && <p className="org-location"><Icon name="pin" /><span>{row.address}</span></p>}
       <div className="org-bottom"><span className="activity-price">Цену уточняйте</span>
@@ -35,6 +41,9 @@ function CatalogCard({ row, options }: { row: ActivityRow; options: string }) {
 export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[]; initial?: Filters }) {
   const [filters, setFilters] = useState<Filters>(initial);
   const [expanded, setExpanded] = useState(false);
+  const [menu, setMenu] = useState<'categories' | 'directions' | null>(null);
+  const categoryButton = useRef<HTMLButtonElement>(null);
+  const menuStart = useRef<HTMLButtonElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const listing = useRef<HTMLDivElement>(null);
@@ -43,17 +52,22 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
   const { visible, counts } = getCatalogResults(filters, rows);
   const selected = catalogCategories.find((item) => item.slug === category);
   const selectedSubs = subcategory.split(',').filter(Boolean);
+  const hasDirections = !!selected?.subcategories.length;
   const filterCount = Number(!!age) + Number(!!category) + selectedSubs.length;
   const options = filterParams(filters).toString();
 
   useEffect(() => {
     const mobile = matchMedia('(max-width: 859px)');
     const restore = () => {
+      setMenu(null);
       const params = new URLSearchParams(location.hash ? location.hash.slice(1) : location.search);
       pendingFocus.current = params.get('focus') || '';
       setFilters(parseFilters(params, initial));
     };
-    const close = () => setExpanded(false);
+    const close = () => {
+      setExpanded(false);
+      setMenu(null);
+    };
     restore();
     window.addEventListener('hashchange', restore);
     window.addEventListener('pageshow', restore);
@@ -64,6 +78,10 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
       mobile.removeEventListener('change', close);
     };
   }, [initial]);
+
+  useEffect(() => {
+    if (menu) menuStart.current?.focus();
+  }, [menu]);
 
   useEffect(() => {
     const slug = pendingFocus.current;
@@ -87,6 +105,7 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
 
   function showResults(event?: FormEvent) {
     event?.preventDefault();
+    setMenu(null);
     setExpanded(false);
     title.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
     if (matchMedia('(max-width: 859px)').matches) toggle.current?.focus({ preventScroll: true });
@@ -95,6 +114,18 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
   function reset() {
     update({});
     showResults();
+  }
+
+  function closeMenu() {
+    setMenu(null);
+    categoryButton.current?.focus();
+  }
+
+  function chooseCategory(slug: string) {
+    if (slug !== category) update({ ...filters, category: slug, subcategory: '' });
+    const next = catalogCategories.find((item) => item.slug === slug);
+    if (next?.subcategories.length) setMenu('directions');
+    else closeMenu();
   }
 
   return <main id="catalog">
@@ -119,25 +150,51 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
             <select name="age" id="age" value={age} onChange={(event) => update({ ...filters, age: event.target.value })}>
               <option value="">Любой возраст</option>{ageOptions.map((value) => <option key={value} value={value}>{ageLabel(value)}</option>)}
             </select><ChevronIcon /></span></label>
-          <label className="filter-group"><span>Категория</span><span className="category-select">
-            <select name="category" id="category" value={category} onChange={(event) => update({ ...filters, category: event.target.value, subcategory: '' })}>
-              <option value="">Все категории</option>{catalogCategories.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
-            </select><ChevronIcon /></span></label>
-          {!!selected?.subcategories.length && <fieldset className="subcategory-filter">
-            <legend>Подкатегории</legend>
-            <div>{selected.subcategories.map((item) => {
-              const checked = selectedSubs.includes(item.slug);
-              const count = counts[item.slug] ?? 0;
-              return <label className="price-option" key={item.slug}>
-                <input type="checkbox" name="subcategory" value={item.slug} checked={checked} disabled={!count && !checked}
-                  onChange={(event) => {
-                    const next = event.target.checked ? [...selectedSubs, item.slug] : selectedSubs.filter((slug) => slug !== item.slug);
-                    update({ ...filters, subcategory: next.join(',') });
-                  }} />
-                <span>{item.name} <span className="subcategory-count">({count})</span></span>
-              </label>;
-            })}</div>
-          </fieldset>}
+          <div className="filter-group category-filter" onKeyDown={(event) => {
+            if (event.key === 'Escape' && menu) closeMenu();
+          }}>
+            <span id="category-label">Категории</span>
+            <button type="button" id="category" ref={categoryButton} aria-expanded={!!menu}
+              aria-labelledby="category-label category" aria-controls="category-options"
+              onClick={() => setMenu(menu ? null : hasDirections ? 'directions' : 'categories')}>
+              <span>{selected?.name || 'Все категории'}{selectedSubs.length > 0 && ` · ${selectedSubs.length}`}</span>
+              <ChevronIcon />
+            </button>
+            <div id="category-options" hidden={!menu}>
+              {menu === 'categories' && <>
+                <button type="button" ref={menuStart} aria-pressed={!category} onClick={() => chooseCategory('')}>
+                  Все категории{!category && <Icon name="check" />}
+                </button>
+                {catalogCategories.map((item) => <button type="button" key={item.slug}
+                  aria-pressed={category === item.slug} onClick={() => chooseCategory(item.slug)}>
+                  {item.name}{item.subcategories.length > 0 && <Icon name="arrow" />}
+                </button>)}
+              </>}
+              {menu === 'directions' && selected && <>
+                <button type="button" ref={menuStart} className="category-back" onClick={() => setMenu('categories')}>
+                  <Icon name="back" /> Назад к категориям
+                </button>
+                <button type="button" aria-pressed={!selectedSubs.length} onClick={() => update({ ...filters, subcategory: '' })}>
+                  {category === 'tantsy' ? 'Все танцы' : 'Все занятия категории'}
+                  {!selectedSubs.length && <Icon name="check" />}
+                </button>
+                <div className="subcategory-filter" role="group" aria-label={selected.name}>
+                  {selected.subcategories.map((item) => {
+                    const checked = selectedSubs.includes(item.slug);
+                    const count = counts[item.slug] ?? 0;
+                    return <label className="price-option" key={item.slug}>
+                      <input type="checkbox" name="subcategory" value={item.slug} checked={checked} disabled={!count && !checked}
+                        onChange={(event) => {
+                          const next = event.target.checked ? [...selectedSubs, item.slug] : selectedSubs.filter((slug) => slug !== item.slug);
+                          update({ ...filters, subcategory: next.join(',') });
+                        }} />
+                      <span>{item.name} <span className="subcategory-count">({count})</span></span>
+                    </label>;
+                  })}
+                </div>
+              </>}
+            </div>
+          </div>
           <fieldset disabled aria-describedby="price-note"><legend>Цена в месяц, ₽</legend>
             <p className="filter-note" id="price-note">Информация уточняется</p>
             <div className="price-pair"><label>От<input type="number" aria-label="Цена от" placeholder="0" /></label>
@@ -156,7 +213,8 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
       </aside>
       <section className="results" aria-label="Занятия">
         {q && <button id="remove-term" type="button" aria-label={`Удалить запрос «${q}»`} onClick={() => update({ ...filters, q: '' })}>Поиск «{q}» ×</button>}
-        <div id="listing" ref={listing}>{visible.map((row) => <CatalogCard key={row.slug} row={row} options={options} />)}</div>
+        <div id="listing" ref={listing}>{visible.map((row, index) =>
+          <CatalogCard key={row.slug} row={row} options={options} priority={index < 3} />)}</div>
         {!visible.length && <div id="empty-results"><Icon name="search" /><h2>Занятий по этим условиям нет</h2>
           <p>Попробуйте другой возраст или категорию.</p><button id="clear-results" className="btn" type="button" onClick={reset}>Сбросить фильтры</button>
         </div>}

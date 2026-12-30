@@ -8,6 +8,7 @@ import { Icon } from '../../components/Icons';
 import { Picture } from '../../components/Picture';
 import { ReturnLink } from '../ReturnLink';
 import { ActivityProfile } from '../ActivityProfile';
+import { activityCover } from '../../../lib/catalog-covers';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -22,7 +23,9 @@ function loadDemo(slug: string) {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const entry = activities.find((item) => item.slug === slug);
+  const cover = entry && activityCover(entry);
   if (entry) return pageMetadata({ path: sectionPath(entry.slug),
+    ...(cover && { photo: cover.source, photoAlt: cover.alt }),
     title: `${entry.activity} · ${entry.name} · ${entry.address} · АктивКидс`,
     description: [entry.description, entry.name, entry.address, ...entry.ageTexts].filter(Boolean).join(' '), index: false });
   const organization = loadDemo(slug);

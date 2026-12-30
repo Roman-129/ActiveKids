@@ -90,7 +90,8 @@
   color: #111;
 }
 .sort-control select,
-.category-select select {
+.category-select select,
+#category {
   appearance: none;
   width: 100%;
   border-radius: 13px;
@@ -159,6 +160,13 @@
   padding: 22px;
   position: sticky;
   top: 18px;
+}
+@media (min-width: 860px) and (min-height: 771px) {
+  #filters {
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+    scroll-padding-block: 12px;
+  }
 }
 .filter-head {
   justify-content: space-between;
@@ -247,6 +255,63 @@
   display: flex;
   position: relative;
   align-items: center;
+}
+#category,
+#category-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+#category {
+  padding: 9px 11px 9px 13px;
+  min-height: 44px;
+  height: auto;
+  line-height: 1.4;
+}
+#category svg,
+#category-options svg {
+  width: 16px;
+  color: var(--teal);
+}
+#category[aria-expanded="true"],
+#category:hover {
+  border-color: var(--teal);
+}
+#category[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+#category-options {
+  margin-top: 6px;
+  padding: 4px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+}
+#category-options button {
+  padding: 8px 10px;
+  border-radius: 9px;
+  min-height: 38px;
+  font: 14px/1.4 om;
+}
+#category-options button:hover {
+  background: var(--bg);
+}
+#category-options button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--teal-text);
+  font-family: os;
+}
+#category-options .category-back {
+  justify-content: flex-start;
+  color: var(--teal-text);
+}
+.category-filter button:focus-visible,
+.subcategory-filter .price-option:focus-within {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
 }
 .price-pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -605,7 +670,7 @@
     font-size: 16px;
   }
   #apply:disabled { opacity: .5; }
-  .options span, .price-option { min-height: 44px; }
+  .options span, .price-option, #category-options button { min-height: 44px; }
 }
 @media (max-width: 639px) {
   #catalog { padding-top: 14px; }

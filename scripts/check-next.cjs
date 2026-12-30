@@ -3,6 +3,9 @@ const sharp = require('sharp');
 const site = require('../data.js');
 const categories = require('../lib/catalog-categories.json');
 const activities = require('../lib/catalog-activities.json');
+const covers = require('../lib/catalog-covers.json');
+const activityCovers = require('../lib/activity-covers.json');
+const images = require('../lib/image-sizes.json');
 
 const base = process.env.CHECK_URL || 'http://127.0.0.1:3000';
 const origin = process.env.SITE_URL;
@@ -21,6 +24,27 @@ async function check() {
   assert.equal(categories.length, 10);
   assert.equal(categories.flatMap((category) => category.subcategories).length, 36);
   assert.equal(new Set(activities.map((activity) => activity.slug)).size, activities.length);
+  const coverByName = new Map();
+  for (const cover of covers) {
+    assert.ok(images[cover.source], cover.source);
+    assert.ok(cover.alt.trim(), cover.source);
+    if (!cover.illustration) assert.ok(cover.credit, cover.source);
+    for (const name of cover.organizations) {
+      assert.ok(!coverByName.has(name), name);
+      coverByName.set(name, cover);
+    }
+  }
+  for (const { name } of activities) assert.ok(coverByName.has(name), name);
+  const coverBySlug = new Map();
+  for (const cover of activityCovers) {
+    assert.ok(images[cover.source], cover.source);
+    assert.ok(cover.alt.trim(), cover.source);
+    for (const slug of cover.activities) {
+      assert.ok(activities.some(item => item.slug === slug), slug);
+      assert.ok(!coverBySlug.has(slug), slug);
+      coverBySlug.set(slug, cover);
+    }
+  }
   for (const { listing, sources, website, slug } of activities) {
     assert.ok(sources.length, slug);
     for (const link of [...sources, ...(website ? [website] : [])]) assert.match(new URL(link).protocol, /^https?:$/);
@@ -44,6 +68,7 @@ async function check() {
         return { path: `/catalog/${slug}`, text: `${category.name} в Йошкар-Оле`,
           link: `/sections/${activity.slug}?` };
       }),
+    { path: '/organizations/multiskill', text: 'Multiskill', link: '/sections/multiskill-1p59xqi' },
     ...activities.map((activity) => ({ path: `/sections/${activity.slug}`, text: activity.activity, link: activity.sources[0] })),
     ...site.organizations.map((organization) => ({ path: `/sections/${organization.slug}`, text: organization.description,
       link: `/catalog/${organization.category}` })),
@@ -73,6 +98,16 @@ async function check() {
     assert.ok(includesText(body, text), `${path} · текст в HTML`);
     assert.ok(body.includes(`href="${escaped(link)}`), `${path} · ссылка ${link}`);
     if (path === '/catalog') assert.doesNotMatch(body, /href="\/sections\/kruto/);
+    if (path === '/catalog') {
+      const cards = [...body.matchAll(/<article\b[^>]*id="org-([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+      assert.equal(cards.length, activities.length);
+      for (const [, slug, card] of cards) {
+        const activity = activities.find(item => item.slug === slug);
+        const cover = coverBySlug.get(slug) ?? coverByName.get(activity.name);
+        assert.ok(card.includes('src="/media/' + images[cover.source].slug + '.webp"'), slug);
+        assert.doesNotMatch(card, /<figcaption/, slug);
+      }
+    }
     titles.add(body.match(/<title>([^<]+)<\/title>/)?.[1]);
     descriptions.add(body.match(/<meta name="description" content="([^"]+)"/)?.[1]);
     assert.match(body, /<meta name="robots" content="noindex, follow"/, path);
@@ -84,6 +119,13 @@ async function check() {
     if (guide && !guide.topic) assert.doesNotMatch(body, /Бюджет|byudzhet/);
     const photo = body.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
     assert.ok(photo, path);
+    const override = coverBySlug.get(path.replace('/sections/', ''));
+    if (override) {
+      const { slug } = images[override.source];
+      assert.ok(body.includes('src="/media/' + slug + '.webp"'), path);
+      assert.equal(new URL(photo).pathname, '/media/' + slug + '-og.jpg');
+      assert.ok(body.includes('<figcaption>Иллюстрация</figcaption>'), path);
+    }
     photos.add(new URL(photo).pathname);
     for (const image of body.matchAll(/<img\b[^>]+>/g)) {
       assert.match(image[0], /src="\/media\/[^" ]+\.webp"/, path);
