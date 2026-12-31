@@ -3,16 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@11.25.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "assets": "node scripts/prepare-assets.cjs",
     "dev": "pnpm assets && next dev",
     "build": "pnpm assets && next build",
     "start": "next start",
-    "check": "pnpm assets && node scripts/check.cjs && node scripts/check-blog.cjs && tsc --noEmit",
+    "check": "pnpm assets && node scripts/check.cjs && node scripts/check-blog.cjs && node scripts/check-map.cjs && tsc --noEmit",
     "check:http": "node scripts/check-next.cjs"
   },
   "dependencies": {
+    "@turf/boolean-point-in-polygon": "^7.5.1",
+    "@turf/kinks": "^7.5.1",
+    "geographiclib-geodesic": "^2.2.0",
+    "maplibre-gl": "^5.24.2",
     "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

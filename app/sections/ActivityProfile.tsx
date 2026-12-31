@@ -1,16 +1,17 @@
 import { activities, type Activity } from '../../lib/catalog-data';
+import { locality, addressLabel } from '../../lib/catalog-address';
 import { activityAgeText, catalogCategories, categoryPath, sectionPath } from '../../lib/catalog-format';
 import { Breadcrumbs } from '../../lib/seo';
 import { pagePath } from '../../lib/site-paths';
 import { Icon } from '../components/Icons';
 import { ReturnLink, OrganizationLink } from './ReturnLink';
-import center from '../../lib/multiskill.json';
+import { organizationId } from '../../lib/organization-links';
 import { activityCover } from '../../lib/catalog-covers';
 import { CatalogCover } from '../components/CatalogCover';
 
 export function ActivityProfile({ entry }: { entry: Activity }) {
   const cover = activityCover(entry);
-  const hasProfile = center.lessons.some(item => item.slug === entry.slug);
+  const id = organizationId(entry);
   const category = catalogCategories.find((item) => Object.hasOwn(entry.listing, item.slug));
   if (!category) return null;
   const tags = entry.listing[category.slug] ?? [];
@@ -28,7 +29,7 @@ export function ActivityProfile({ entry }: { entry: Activity }) {
       <section className="summary" aria-labelledby="org-title">
       <div className="summary-top"><a id="category-link" href={pagePath(categoryPath(category.slug))}>{category.name}</a></div>
       <h1 id="org-title">{entry.activity}</h1>
-      <p id="focus">{hasProfile ? <OrganizationLink slug={entry.slug} name={entry.name} /> : entry.name}</p>
+      <p id="focus">{id ? <OrganizationLink id={id} slug={entry.slug} name={entry.name} /> : entry.name}</p>
       {!!subcategories.length && <div className="activity-subcategories" aria-label="Подкатегории">
         {subcategories.map(({ slug, name }) => <a href={pagePath(categoryPath(category.slug) + '#subcategory=' + slug)} key={slug}>{name}</a>)}
       </div>}
@@ -46,7 +47,7 @@ export function ActivityProfile({ entry }: { entry: Activity }) {
       </section>
       <div id="visit">
         <section className="panel"><h2><Icon name="pin" /> Местоположение</h2>
-          <p id="area">Йошкар-Ола</p><strong id="address">{entry.address || 'Адрес уточняйте'}</strong>
+          <p id="area">{locality(entry.address)}</p><strong id="address">{addressLabel(entry.address) || 'Адрес уточняйте'}</strong>
         </section>
         <section className="panel"><h2><Icon name="time" /> Цена и расписание</h2>
           <p>Уточняйте у организатора.</p>

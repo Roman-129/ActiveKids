@@ -33,3 +33,7 @@ for (const { activities, ...cover } of activityEntries) {
 export function activityCover({ slug, name }: { slug: string; name: string }) {
   return activityCovers.get(slug) ?? covers.get(name);
 }
+
+export function organizationCover(name: string) {
+  return covers.get(name) ?? reserveCover;
+}

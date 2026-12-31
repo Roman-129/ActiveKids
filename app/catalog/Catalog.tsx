@@ -1,18 +1,24 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, useMemo, type FormEvent } from 'react';
 import { activityAgeText, ageLabel, ageOptions, catalogCategories, countLabel, filterParams, getCatalogResults, parseFilters,
   sectionPath, type ActivityRow, type Filters } from '../../lib/catalog-format';
-import { pagePath } from '../../lib/site-paths';
+import { assetPath, pagePath } from '../../lib/site-paths';
 import { Icon } from '../components/Icons';
 import { activityCover } from '../../lib/catalog-covers';
 import { CatalogCover } from '../components/CatalogCover';
+import { organizationId, organizationHref } from '../../lib/organization-links';
+
+import { inside, radiusLabel } from '../../lib/map-geometry';
+import { byVenue, restoreView, sessionKey, type View } from './venues';
+import { CatalogMap } from './CatalogMap';
 
 const emptyFilters: Filters = {};
 const prices = ['Бесплатно', 'До 1 500 ₽', '1 500–2 000 ₽', '2 000–2 500 ₽', '2 500–3 000 ₽', 'От 3 000 ₽'];
 
-function CatalogCard({ row, options, priority }: { row: ActivityRow; options: string; priority: boolean }) {
+function CatalogCard({ row, options, priority, locate }: { row: ActivityRow; options: string; priority: boolean; locate: () => void }) {
   const cover = activityCover(row);
+  const id = organizationId(row);
   const query = new URLSearchParams(options);
   query.set('from', 'catalog');
   const labels = catalogCategories.flatMap((category) => {
@@ -25,21 +31,24 @@ function CatalogCard({ row, options, priority }: { row: ActivityRow; options: st
     <div className="org-body">
       <p className="activity-category">{labels.join(' · ')}</p>
       <h2>{row.activity}</h2>
-      <p className="org-summary">{row.name === 'Multiskill'
-        ? <a href={pagePath('/organizations/multiskill') + '?' + query + '&origin=' + row.slug + '&lesson=' + row.slug}>{row.name}</a>
+      <p className="org-summary">{id
+        ? <a id={`org-${row.slug}-org`} href={organizationHref(id, row.slug, query.toString())}>{row.name}</a>
         : row.name}</p>
       <div className="org-tags"><span className={row.ages.length ? 'org-age' : 'org-trial unavailable'}>{activityAgeText(row)}</span></div>
       {row.address && <p className="org-location"><Icon name="pin" /><span>{row.address}</span></p>}
       <div className="org-bottom"><span className="activity-price">Цену уточняйте</span>
-        <a className="more" aria-label={`Подробнее о занятии «${row.activity}», ${row.name}${row.address ? ', ' + row.address : ''}`}
+        <a id={`org-${row.slug}-lesson`} className="more" aria-label={`Подробнее о занятии «${row.activity}», ${row.name}${row.address ? ', ' + row.address : ''}`}
           href={`${pagePath(sectionPath(row.slug))}?${query}`}>Подробнее <Icon name="arrow" /></a>
       </div>
+      {row.venue && <button type="button" className="locate" onClick={locate}
+        aria-label={`Показать на карте: ${row.name}, ${row.address}`}>На карте</button>}
     </div>
   </article>;
 }
 
 export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[]; initial?: Filters }) {
   const [filters, setFilters] = useState<Filters>(initial);
+  const [ready, setReady] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [menu, setMenu] = useState<'categories' | 'directions' | null>(null);
   const categoryButton = useRef<HTMLButtonElement>(null);
@@ -48,20 +57,47 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
   const toggle = useRef<HTMLButtonElement>(null);
   const listing = useRef<HTMLDivElement>(null);
   const pendingFocus = useRef('');
+  const initialized = useRef(false);
   const { age = '', category = '', q = '', subcategory = '' } = filters;
-  const { visible, counts } = getCatalogResults(filters, rows);
+  const [view, setView] = useState<View>({ map: false });
+  const [context, setContext] = useState('');
+  const [lost, setLost] = useState(false);
+  const [resetId, setResetId] = useState(0);
+  const zone = view.zone;
+  const { visible, counts } = useMemo(() => getCatalogResults(filters, zone
+    ? rows.filter(row => row.venue && inside(row.venue.point, zone)) : rows), [filters, rows, zone]);
+  const { places, mapped, organizations } = useMemo(() => byVenue(visible), [visible]);
+  const active = places.find(place => place.id === view.selected);
+  const geoLabel = zone?.type === 'radius' ? 'Радиус ' + radiusLabel(zone.meters) : 'Выбранная область';
+  const target = useRef('');
+  const position = useRef<number | undefined>(undefined);
   const selected = catalogCategories.find((item) => item.slug === category);
   const selectedSubs = subcategory.split(',').filter(Boolean);
   const hasDirections = !!selected?.subcategories.length;
-  const filterCount = Number(!!age) + Number(!!category) + selectedSubs.length;
-  const options = filterParams(filters).toString();
+  const filterCount = Number(!!age) + Number(!!category) + selectedSubs.length + Number(!!zone);
+  const linkParams = filterParams(filters);
+  if (context) linkParams.set('ctx', context);
+  if (view.map) linkParams.set('view', 'map');
+  const options = linkParams.toString();
 
   useEffect(() => {
     const mobile = matchMedia('(max-width: 859px)');
-    const restore = () => {
+    const restore = (event?: Event) => {
+      if (!event && initialized.current) return;
+      initialized.current = true;
+      if (event instanceof PageTransitionEvent && !event.persisted) return;
       setMenu(null);
       const params = new URLSearchParams(location.hash ? location.hash.slice(1) : location.search);
-      pendingFocus.current = params.get('focus') || '';
+      const ref = history.state?.catalogContext || params.get('ctx');
+      const restored = ref && restoreView(ref);
+      const id = restored ? ref : Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16)).join('');
+      history.replaceState({ ...history.state, catalogContext: id }, '');
+      setContext(id);
+      setLost(!!ref && !restored);
+      setView(restored || { map: params.get('view') === 'map' });
+      pendingFocus.current = params.get('focus') || restored?.target?.match(/^org-(.+)-(?:lesson|org)$/)?.[1] || '';
+      target.current = restored?.target || '';
+      position.current = restored?.scroll;
       setFilters(parseFilters(params, initial));
     };
     const close = () => {
@@ -69,6 +105,7 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
       setMenu(null);
     };
     restore();
+    setReady(true);
     window.addEventListener('hashchange', restore);
     window.addEventListener('pageshow', restore);
     mobile.addEventListener('change', close);
@@ -84,17 +121,63 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
   }, [menu]);
 
   useEffect(() => {
+    if (!context) return;
+    let lastLink = '';
+    const save = (event?: Event) => {
+      const clicked = event?.target instanceof Element && event.target.closest('a');
+      if (clicked) lastLink = clicked.id;
+      const el = document.activeElement;
+      try {
+        sessionStorage.setItem(sessionKey(context), JSON.stringify({ ...view, scroll: window.scrollY, target: lastLink || el?.id }));
+      } catch { /* Без хранилища остаются параметры обычного поиска. */ }
+    };
+    save();
+    window.addEventListener('pagehide', save);
+    document.addEventListener('click', save, true);
+    return () => {
+      window.removeEventListener('pagehide', save);
+      document.removeEventListener('click', save, true);
+    };
+  }, [context, view]);
+
+  useEffect(() => {
+    if (!ready) return;
+    if (position.current != null) {
+      window.scrollTo({ top: position.current, behavior: 'instant' });
+      position.current = undefined;
+    }
+    if (view.map) return;
     const slug = pendingFocus.current;
     if (!slug) return;
     const card = document.getElementById('org-' + slug);
     if (!card) return;
     pendingFocus.current = '';
-    card.scrollIntoView({ block: 'center', behavior: 'instant' });
-    card.querySelector('a')?.focus({ preventScroll: true });
-  }, [filters]);
+    const link = card.querySelector<HTMLAnchorElement>('a');
+    const rect = link?.getBoundingClientRect();
+    if (!rect || rect.top < 0 || rect.bottom > innerHeight) card.scrollIntoView({ block: 'center', behavior: 'instant' });
+    link?.focus({ preventScroll: true });
+    target.current = '';
+  }, [filters, ready, view.map]);
+
+  function changeView(patch: Partial<View>) {
+    if (!patch.camera) setLost(false);
+    setView(prev => ({ ...prev, ...patch }));
+  }
+
+  function switchMode(map: boolean, row?: ActivityRow) {
+    if (map === view.map && !row) return;
+    changeView({ map, ...(row?.venue && { selected: row.venue.id, camera: { center: row.venue.point, zoom: 16 } }) });
+    if (!map && active) {
+      pendingFocus.current = active.groups.values().next().value?.[0].slug || '';
+    }
+    setExpanded(false);
+    setMenu(null);
+    if (row) title.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
 
   function update(next: Filters) {
     setFilters(next);
+    changeView({ selected: undefined });
     const params = filterParams(next);
     if (initial.category && !next.category) params.set('category', '');
     history.replaceState(history.state, '', location.pathname + (params.size ? `#${params}` : ''));
@@ -112,7 +195,9 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
   }
 
   function reset() {
+    setResetId(id => id + 1);
     update({});
+    changeView({ zone: undefined, selected: undefined });
     showResults();
   }
 
@@ -213,8 +298,28 @@ export function Catalog({ rows, initial = emptyFilters }: { rows: ActivityRow[];
       </aside>
       <section className="results" aria-label="Занятия">
         {q && <button id="remove-term" type="button" aria-label={`Удалить запрос «${q}»`} onClick={() => update({ ...filters, q: '' })}>Поиск «{q}» ×</button>}
-        <div id="listing" ref={listing}>{visible.map((row, index) =>
-          <CatalogCard key={row.slug} row={row} options={options} priority={index < 3} />)}</div>
+        <div className="view-bar">
+          <div className="view-toggle" role="group" aria-label="Вид каталога">
+            <button type="button" aria-pressed={!view.map} onClick={() => switchMode(false)}>Список</button>
+            <button type="button" id="show-map" aria-pressed={view.map} onClick={() => switchMode(true)}><Icon name="pin" />Карта</button>
+          </div>
+          {zone && !view.map && <small className="map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+            {' · '}<a href={assetPath('/venues-osm.json')} download>Данные ODbL</a></small>}
+          {zone && <button className="clear-zone" type="button" aria-label={'Убрать ограничение: ' + geoLabel}
+            onClick={() => changeView({ zone: undefined })}>{geoLabel} ×</button>}
+        </div>
+        {lost && <p role="status">Не удалось восстановить карту. Проверьте область поиска.</p>}
+        {view.map ? <>
+          <div className="map-totals" role="status">
+            <b>{countLabel(mapped, ['занятие', 'занятия', 'занятий'])} на карте</b>
+            <span>{countLabel(places.length, ['площадка', 'площадки', 'площадок'])}</span>
+            <span>{countLabel(organizations, ['организация', 'организации', 'организаций'])}</span>
+            {visible.length > mapped && <button type="button" onClick={() => switchMode(false)}>Только в списке · {visible.length - mapped}</button>}
+          </div>
+          <CatalogMap key={resetId} places={places} active={active} view={view} change={changeView} options={options}
+            toList={() => switchMode(false)} restoreTarget={target} />
+        </> : <div id="listing" data-ready={ready} ref={listing}>{visible.map((row, index) =>
+          <CatalogCard key={row.slug} row={row} options={options} priority={index < 3} locate={() => switchMode(true, row)} />)}</div>}
         {!visible.length && <div id="empty-results"><Icon name="search" /><h2>Занятий по этим условиям нет</h2>
           <p>Попробуйте другой возраст или категорию.</p><button id="clear-results" className="btn" type="button" onClick={reset}>Сбросить фильтры</button>
         </div>}

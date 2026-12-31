@@ -3,6 +3,7 @@ const sharp = require('sharp');
 const site = require('../data.js');
 const categories = require('../lib/catalog-categories.json');
 const activities = require('../lib/catalog-activities.json');
+const organizationIds = require('../lib/organization-slugs.json');
 const covers = require('../lib/catalog-covers.json');
 const activityCovers = require('../lib/activity-covers.json');
 const images = require('../lib/image-sizes.json');
@@ -57,6 +58,9 @@ async function check() {
     penie: ['muzyka-i-vokal', 'vokal'], robototekhnika: ['programmirovanie', 'robototekhnika'] };
   const directories = categories.map(({ slug }) => [slug, slug]);
   const [first] = activities;
+  const profiles = Object.entries(organizationIds);
+  assert.equal(new Set(Object.values(organizationIds)).size, profiles.length);
+  assert.deepEqual(new Set(Object.keys(organizationIds)), new Set(activities.map(item => item.name)));
   const pages = [
     { path: '/', text: 'Найдите подходящее занятие', link: '/catalog/sport' },
     { path: '/catalog', text: first.activity, link: `/sections/${first.slug}?from=catalog` },
@@ -68,7 +72,10 @@ async function check() {
         return { path: `/catalog/${slug}`, text: `${category.name} в Йошкар-Оле`,
           link: `/sections/${activity.slug}?` };
       }),
-    { path: '/organizations/multiskill', text: 'Multiskill', link: '/sections/multiskill-1p59xqi' },
+    ...profiles.map(([name, id]) => ({
+      path: '/organizations/' + id, text: name, link: '/sections/' + activities.find(item =>
+        item.name === name && (id !== 'multiskill' || item.listing.tantsy)).slug,
+    })),
     ...activities.map((activity) => ({ path: `/sections/${activity.slug}`, text: activity.activity, link: activity.sources[0] })),
     ...site.organizations.map((organization) => ({ path: `/sections/${organization.slug}`, text: organization.description,
       link: `/catalog/${organization.category}` })),
@@ -98,6 +105,16 @@ async function check() {
     assert.ok(includesText(body, text), `${path} · текст в HTML`);
     assert.ok(body.includes(`href="${escaped(link)}`), `${path} · ссылка ${link}`);
     if (path === '/catalog') assert.doesNotMatch(body, /href="\/sections\/kruto/);
+    if (path.startsWith('/organizations/')) {
+      const cover = coverByName.get(text);
+      assert.equal(body.includes('<figcaption>Иллюстрация</figcaption>'), cover.illustration, path);
+      if (text !== 'Multiskill') assert.ok(body.includes('src="/media/' + images[cover.source].slug + '.webp"'), path);
+    }
+    const lesson = activities.find(item => path === '/sections/' + item.slug);
+    if (lesson && lesson.slug !== 'chempionika-v0rwvu') {
+      const profile = '/organizations/' + organizationIds[lesson.name] + '?lesson=' + lesson.slug + '&origin=' + lesson.slug;
+      assert.ok(body.includes('href="' + escaped(profile) + '"'), path);
+    }
     if (path === '/catalog') {
       const cards = [...body.matchAll(/<article\b[^>]*id="org-([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
       assert.equal(cards.length, activities.length);
@@ -151,7 +168,7 @@ async function check() {
     const result = await request(route, 308);
     assert.equal(new URL(result.headers.get('location'), base).pathname, destination, route);
   }
-  for (const route of ['/sections/missing', '/catalog/missing', '/blog/missing', '/blog/futbol/missing']) await request(route, 404);
+  for (const route of ['/organizations/missing', '/sections/missing', '/catalog/missing', '/blog/missing', '/blog/futbol/missing']) await request(route, 404);
   assert.doesNotMatch(await (await request('/sitemap.xml', 200)).text(), /<loc>/);
   assert.match(await (await request('/robots.txt', 200)).text(), /User-Agent: \*/i);
   console.log(`OK · ${pages.length} HTML-страниц, ${photos.size} OG-обложек, перенаправления, 404, robots и Sitemap`);

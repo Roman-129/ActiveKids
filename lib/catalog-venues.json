@@ -1,0 +1,1380 @@
+{
+  "links": [
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-zqy3zj",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "sportivnaya-shkola-po-futbolu-i-regbi-o6xvt8",
+      "address": "Воскресенский проспект, 5, «Арена Марий Эл»",
+      "venue": "v002"
+    },
+    {
+      "slug": "chempionika-y4udgb",
+      "address": "Воскресенский проспект, 5, «Арена Марий Эл»",
+      "venue": "v002"
+    },
+    {
+      "slug": "chempionika-1nmlsvg",
+      "address": "ул. 70-летия Вооружённых Сил СССР, 20",
+      "venue": "v003"
+    },
+    {
+      "slug": "chempionika-1bkmw5l",
+      "address": "ул. Карла Маркса, 109В, ФОК «Политехник»",
+      "venue": "v004"
+    },
+    {
+      "slug": "chempionika-1ytgjq9",
+      "address": "ул. Прохорова, 28, МОСИ",
+      "venue": "v005"
+    },
+    {
+      "slug": "spartak-10tyvl1",
+      "address": "Воскресенский проспект, 5, «Арена Марий Эл»",
+      "venue": "v002"
+    },
+    {
+      "slug": "yunior-qjxuu1",
+      "address": "ул. Карла Маркса, 105",
+      "venue": "v006"
+    },
+    {
+      "slug": "like-411dbi",
+      "address": "ул. Лобачевского, 1",
+      "venue": "v007"
+    },
+    {
+      "slug": "like-wscfu9",
+      "address": "ул. Петрова, 15, школа № 1",
+      "venue": "v008"
+    },
+    {
+      "slug": "like-1ps10k",
+      "address": "ул. Прохорова, 28, МОСИ",
+      "venue": "v005"
+    },
+    {
+      "slug": "spartak-1omvp53",
+      "address": "ул. Суворова, 26, корп. 106",
+      "venue": "v009"
+    },
+    {
+      "slug": "titan-c7516x",
+      "address": "Ленинский проспект, 59В, «Дельфин»",
+      "venue": "v010"
+    },
+    {
+      "slug": "titan-zfg85i",
+      "address": "ул. 8 Марта, 19",
+      "venue": "v011"
+    },
+    {
+      "slug": "rubin-yunior-1w414lh",
+      "address": "ул. Суворова, 26, корп. 106",
+      "venue": "v009"
+    },
+    {
+      "slug": "rubin-yunior-1yr9nrh",
+      "address": "с. Семёновка, ул. Молодёжная, 16Б, «Олимпийский»",
+      "venue": "v012"
+    },
+    {
+      "slug": "sportivno-adaptivnaya-shkola-paralimpiyskogo-rezerva-respubliki-le4sps",
+      "address": "ул. Карла Маркса, 105",
+      "venue": "v006"
+    },
+    {
+      "slug": "akulenok-1hrndmg",
+      "address": "ул. Орая, 66, помещение 6",
+      "venue": "v013"
+    },
+    {
+      "slug": "akulenok-i3hf2w",
+      "address": "ул. Орая, 66, помещение 6",
+      "venue": "v013"
+    },
+    {
+      "slug": "vodnyy-dvorets-yoshkar-ola-ehiq8b",
+      "address": "ул. Карла Маркса, 103",
+      "venue": "v014"
+    },
+    {
+      "slug": "dvorets-vodnykh-vidov-sporta-4wl9uu",
+      "address": "ул. Карла Маркса, 107",
+      "venue": "v015"
+    },
+    {
+      "slug": "dvorets-vodnykh-vidov-sporta-1s028ew",
+      "address": "ул. Карла Маркса, 107",
+      "venue": "v015"
+    },
+    {
+      "slug": "del-fin-1ues2bo",
+      "address": "Ленинский проспект, 59В",
+      "venue": "v010"
+    },
+    {
+      "slug": "lovi-volnu-wkbkkk",
+      "address": "ул. Зелёная, 1Г",
+      "venue": "v016"
+    },
+    {
+      "slug": "dvorets-sporta-olimp-263eqo",
+      "address": "ул. Красноармейская, 14",
+      "venue": "v017"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-qlkuiy",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "zhemchuzhinka-92iy6v",
+      "address": "Ленинский проспект, 59В, «Дельфин»",
+      "venue": "v010"
+    },
+    {
+      "slug": "la-gimnastika-ouer6o",
+      "address": "ул. Кремлёвская, 26Б",
+      "venue": "v018"
+    },
+    {
+      "slug": "sportivnaya-shkola-po-ledovym-vidam-sporta-5o1osr",
+      "address": "ул. Карла Маркса, 105А, Ледовый дворец «Марий Эл»",
+      "venue": "v019"
+    },
+    {
+      "slug": "sportivnaya-shkola-po-ledovym-vidam-sporta-ceh7h7",
+      "address": "ул. Карла Маркса, 105А, Ледовый дворец «Марий Эл»",
+      "venue": "v019"
+    },
+    {
+      "slug": "dvorets-sporta-olimp-133c356",
+      "address": "ул. Красноармейская, 14",
+      "venue": "v017"
+    },
+    {
+      "slug": "detskaya-shkola-pbk-tsska-8dyzf2",
+      "address": "ул. Зелёная, 1",
+      "venue": "v020"
+    },
+    {
+      "slug": "detskaya-shkola-pbk-tsska-1ts0gkd",
+      "address": "ул. Карла Маркса, 109В",
+      "venue": "v004"
+    },
+    {
+      "slug": "detskaya-shkola-pbk-tsska-47x3mb",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dagger-rlqocb",
+      "address": "Ленинский проспект, 59В, зал «Дельфин»",
+      "venue": "v010"
+    },
+    {
+      "slug": "dvorets-sporta-olimp-a1c7s0",
+      "address": "ул. Красноармейская, 14",
+      "venue": "v017"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-jq774v",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "libero-1gvoep2",
+      "address": "ул. Карла Маркса, 109В, «Политехник»",
+      "venue": "v004"
+    },
+    {
+      "slug": "set-jfaa98",
+      "address": "ул. Советская, 179, СК «Юбилейный»",
+      "venue": "v022"
+    },
+    {
+      "slug": "gravitatsiya-15e9v2d",
+      "address": "ул. Волкова, 89",
+      "venue": "v023"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-19ke7q0",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "al-pika-1e067e5",
+      "address": "ул. Советская, 158А, 2-й этаж",
+      "venue": "v024"
+    },
+    {
+      "slug": "dvorets-sporta-olimp-1nyhv4o",
+      "address": "ул. Красноармейская, 14",
+      "venue": "v017"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-hbgcma",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "edinoborets12-ssjw44",
+      "address": "ул. Машиностроителей, 7А, корп. 2",
+      "venue": "v025"
+    },
+    {
+      "slug": "tsdyutt-klub-karting-uf2ps6",
+      "address": "ул. Дружбы, 96А",
+      "venue": "v026"
+    },
+    {
+      "slug": "multiskill-55872r",
+      "address": "Воскресенский проспект, 9В",
+      "venue": "v027"
+    },
+    {
+      "slug": "multiskill-1hpfmhb",
+      "address": "Воскресенский проспект, 9В",
+      "venue": "v027"
+    },
+    {
+      "slug": "multiskill-1ldzcdg",
+      "address": "ул. Машиностроителей, 11, 2-й этаж",
+      "venue": "v028"
+    },
+    {
+      "slug": "multiskill-11wd440",
+      "address": "ул. Машиностроителей, 11, 2-й этаж",
+      "venue": "v028"
+    },
+    {
+      "slug": "dvorets-sporta-olimp-ob9bt0",
+      "address": "ул. Красноармейская, 14",
+      "venue": "v017"
+    },
+    {
+      "slug": "sshor-po-greko-rimskoy-bor-be-8fwv99",
+      "address": "ул. Советская, 179, СК «Юбилейный»",
+      "venue": "v022"
+    },
+    {
+      "slug": "sshor-po-greko-rimskoy-bor-be-1ozh7u6",
+      "address": "ул. Советская, 179, СК «Юбилейный»",
+      "venue": "v022"
+    },
+    {
+      "slug": "dvorets-kul-tury-rossiyskoy-armii-jgwi37",
+      "address": "ул. Героев Сталинградской Битвы, 35",
+      "venue": "v029"
+    },
+    {
+      "slug": "panda-1dg570w",
+      "address": "ул. Димитрова, 75",
+      "venue": "v030"
+    },
+    {
+      "slug": "chempion-12zpmps",
+      "address": "ул. Прохорова, 28",
+      "venue": "v005"
+    },
+    {
+      "slug": "bassai-1t8lh51",
+      "address": "ул. Йывана Кырли, 19Б, школа № 19",
+      "venue": "v031"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-mgfz93",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "oo-tekendo-d72ddt",
+      "address": "ул. Зелёная, 1, Дворец молодёжи",
+      "venue": "v020"
+    },
+    {
+      "slug": "oo-tekendo-10i09nu",
+      "address": "ул. Петрова, 2А, ТЦ «Глобус», каб. 320",
+      "venue": "v032"
+    },
+    {
+      "slug": "oo-tekendo-1ba4nbv",
+      "address": "ул. Строителей, 36Б, 2-й этаж",
+      "venue": "v033"
+    },
+    {
+      "slug": "sportivnyy-klub-aykido-15p6cbl",
+      "address": "ул. Волкова, 126",
+      "venue": "v034"
+    },
+    {
+      "slug": "federatsiya-aykido-respubliki-mariy-el-xqh2ex",
+      "address": "ул. Карла Маркса, 103, Водный дворец",
+      "venue": "v014"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-bubai0",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-1qez3ej",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-1fn9tp1",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-xxx-letiya-pobedy-70tfgi",
+      "address": "ул. Первомайская, 109",
+      "venue": "v035"
+    },
+    {
+      "slug": "dk-im-xxx-letiya-pobedy-ea6ixv",
+      "address": "ул. Первомайская, 109",
+      "venue": "v035"
+    },
+    {
+      "slug": "marmelad-4rnu5z",
+      "address": "ул. Петрова, 4В",
+      "venue": "v036"
+    },
+    {
+      "slug": "more-1lb0d50",
+      "address": "бул. Ураева, 4",
+      "venue": "v037"
+    },
+    {
+      "slug": "planeta-1ut997j",
+      "address": "ул. Зелёная, 1",
+      "venue": "v020"
+    },
+    {
+      "slug": "tsk-debyut-jdxhu8",
+      "address": "ул. Зарубина, 22",
+      "venue": "v038"
+    },
+    {
+      "slug": "more-1d8g3g8",
+      "address": "ул. Западная, 21",
+      "venue": "v039"
+    },
+    {
+      "slug": "territoriya-ha0lpd",
+      "address": "ул. Волкова, 89, 2-й этаж",
+      "venue": "v023"
+    },
+    {
+      "slug": "avangard-mariy-el-tbziko",
+      "address": "ул. Первомайская, 109, 2-й этаж",
+      "venue": "v035"
+    },
+    {
+      "slug": "allegro-mr9emy",
+      "address": "наб. Брюгге, 1",
+      "venue": "v040"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-14vecff",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dk-im-xxx-letiya-pobedy-on155y",
+      "address": "ул. Первомайская, 109",
+      "venue": "v035"
+    },
+    {
+      "slug": "novye-lyudi-1rhqdhc",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "planeta-vnvqh3",
+      "address": "бул. Ураева, 4",
+      "venue": "v037"
+    },
+    {
+      "slug": "planeta-h2xeef",
+      "address": "ул. Лобачевского, 12",
+      "venue": "v042"
+    },
+    {
+      "slug": "favorit-1kkux35",
+      "address": "бул. Ураева, 6",
+      "venue": "v043"
+    },
+    {
+      "slug": "skilloteka-b045q1",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "skilloteka-nnpcf6",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "kaskad-pc7mj",
+      "address": "Воскресенский проспект, 9А",
+      "venue": "v045"
+    },
+    {
+      "slug": "reverans-wnj6xg",
+      "address": "ул. Успенская, 11",
+      "venue": "v046"
+    },
+    {
+      "slug": "azbuka-103tzeu",
+      "address": "ул. Кремлёвская, 26Б",
+      "venue": "v018"
+    },
+    {
+      "slug": "favorit-1w1134r",
+      "address": "ул. Петрова, 24Б",
+      "venue": "v047"
+    },
+    {
+      "slug": "bol-she-chem-tantsy-mrisg",
+      "address": "ул. Зелёная, 1В",
+      "venue": "v048"
+    },
+    {
+      "slug": "novye-lyudi-fh8sst",
+      "address": "ул. Первомайская, 109, ДК Победы",
+      "venue": "v035"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1xd254g",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-hxx8z6",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-1m6xkgw",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-1mnj8tx",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-1q1vay0",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-j29r3s",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-1wxvc4f",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "t-twice-1eh7opt",
+      "address": "ул. Эшкинина, 14, 2-й этаж",
+      "venue": "v049"
+    },
+    {
+      "slug": "multiskill-ad3doh",
+      "address": "ул. Машиностроителей, 11, 2-й этаж",
+      "venue": "v028"
+    },
+    {
+      "slug": "multiskill-1p59xqi",
+      "address": "Воскресенский проспект, 9В",
+      "venue": "v027"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1x6gr6z",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1f7vz0v",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-v4n1bw",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-hvycrt",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-gtrhof",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-xxx-letiya-pobedy-1jt2bol",
+      "address": "ул. Первомайская, 109",
+      "venue": "v035"
+    },
+    {
+      "slug": "novye-lyudi-rkmsgj",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "notika-1il25gr",
+      "address": "ул. Первомайская, 79",
+      "venue": "v050"
+    },
+    {
+      "slug": "mazhor-162cueb",
+      "address": "Ленинский проспект, 68",
+      "venue": "v051"
+    },
+    {
+      "slug": "zvukograd-quhavv",
+      "address": "Воскресенский проспект, 9А",
+      "venue": "v045"
+    },
+    {
+      "slug": "skilloteka-1fe5gf8",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-2glirj",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1lvolft",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1wkwgd8",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dshi-im-p-i-chaykovskogo-15ozs6m",
+      "address": "ул. Пушкина, 34",
+      "venue": "v052"
+    },
+    {
+      "slug": "dshi-5-v7egr6",
+      "address": "с. Семёновка, ул. Чернышевского, 2",
+      "venue": "v053"
+    },
+    {
+      "slug": "dshi-lira-respublikanskaya-gek5pu",
+      "address": "ул. Машиностроителей, 44А",
+      "venue": "v054"
+    },
+    {
+      "slug": "dshi-3-6a0n3s",
+      "address": "ул. Красноармейская, 87А",
+      "venue": "v055"
+    },
+    {
+      "slug": "dshi-5-1a886qj",
+      "address": "с. Семёновка, ул. Чернышевского, 2",
+      "venue": "v053"
+    },
+    {
+      "slug": "dshi-6-1yv6sjp",
+      "address": "ул. Чкалова, 32А",
+      "venue": "v056"
+    },
+    {
+      "slug": "dshi-7-11uvkpu",
+      "address": "Ленинский проспект, 10А",
+      "venue": "v057"
+    },
+    {
+      "slug": "dshi-6-1uotast",
+      "address": "ул. Анникова, 1",
+      "venue": "v058"
+    },
+    {
+      "slug": "akvarel-1jchjgr",
+      "address": "ул. Зелёная, 1",
+      "venue": "v020"
+    },
+    {
+      "slug": "art-resurs12-127btfe",
+      "address": "ул. Вознесенская, 25",
+      "venue": "v059"
+    },
+    {
+      "slug": "art-resurs12-68maeh",
+      "address": "ул. Первомайская, 164",
+      "venue": "v060"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-14qbil9",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-i3off3",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "detskaya-khudozhestvennaya-shkola-1-ezpwqk",
+      "address": "ул. Вознесенская, 74А",
+      "venue": "v061"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-1w09ipl",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "dk-im-xxx-letiya-pobedy-1ksow86",
+      "address": "ул. Первомайская, 109",
+      "venue": "v035"
+    },
+    {
+      "slug": "marmelad-1rofmaj",
+      "address": "ул. Петрова, 4В",
+      "venue": "v036"
+    },
+    {
+      "slug": "alye-parusa-1swhih5",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "repa-1xjpfd6",
+      "address": "ул. Красноармейская, 55",
+      "venue": "v062"
+    },
+    {
+      "slug": "repa-1gt4lp",
+      "address": "ул. Строителей, 44А",
+      "venue": "v063"
+    },
+    {
+      "slug": "sdelano-s-dushoy-sxv1jh",
+      "address": "ул. Кирова, 4А",
+      "venue": "v064"
+    },
+    {
+      "slug": "dshi-7-1kyym5z",
+      "address": "бул. Чавайна, 11",
+      "venue": "v065"
+    },
+    {
+      "slug": "skilloteka-15aio5a",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "akvila-1ifufkg",
+      "address": "Прибрежный проезд, 4",
+      "venue": "v066"
+    },
+    {
+      "slug": "malevich-o0z4fj",
+      "address": "ул. Комсомольская, 125А, каб. 12",
+      "venue": "v067"
+    },
+    {
+      "slug": "multiskill-1wx6bo5",
+      "address": "Воскресенский проспект, 9В",
+      "venue": "v027"
+    },
+    {
+      "slug": "imperiya-budushchego-kbg4iz",
+      "address": "Прибрежный проезд, 12",
+      "venue": "v068"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1xzme7f",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "respublikanskiy-muzey-izobrazitel-nykh-iskusstv-bagni3",
+      "address": "Ленинский проспект, 24",
+      "venue": "v069"
+    },
+    {
+      "slug": "yarkie-deti-1k1a8q8",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "elenin-dom-156rr0y",
+      "address": "Ленинский проспект, 43",
+      "venue": "v071"
+    },
+    {
+      "slug": "dvorets-kul-tury-rossiyskoy-armii-jk9qdj",
+      "address": "ул. Героев Сталинградской Битвы, 35",
+      "venue": "v029"
+    },
+    {
+      "slug": "dvorets-sporta-olimp-hmsb8p",
+      "address": "ул. Красноармейская, 14",
+      "venue": "v017"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1y36m8w",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-w2bbsw",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "rozovyy-flamingo-ybbb9a",
+      "address": "ул. Йывана Кырли, 15А",
+      "venue": "v072"
+    },
+    {
+      "slug": "uchenyy-kot-p7a8dp",
+      "address": "бул. Чавайна, 12А",
+      "venue": "v073"
+    },
+    {
+      "slug": "yunyy-dinamovets-1raswea",
+      "address": "ул. Волкова, 4",
+      "venue": "v074"
+    },
+    {
+      "slug": "yo-chess-15dtqqb",
+      "address": "ул. Зарубина, 12, офис 1",
+      "venue": "v075"
+    },
+    {
+      "slug": "grossmeyster-i4kfs6",
+      "address": "ул. Строителей, 79А",
+      "venue": "v076"
+    },
+    {
+      "slug": "legion-sporta-y9fe5m",
+      "address": "ул. Успенская, 15А",
+      "venue": "v077"
+    },
+    {
+      "slug": "abvgdeyka-kids-1ph9m2z",
+      "address": "ул. Красноармейская, 98В",
+      "venue": "v078"
+    },
+    {
+      "slug": "bebi-klub-danx3y",
+      "address": "ул. Машиностроителей, 61",
+      "venue": "v079"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-6vtxto",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-3o6jjr",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "detskiy-klub-evrika-c76p8y",
+      "address": "бул. Победы, 3",
+      "venue": "v080"
+    },
+    {
+      "slug": "lingva-eps2qm",
+      "address": "ул. Йывана Кырли, 15А",
+      "venue": "v072"
+    },
+    {
+      "slug": "luchik-na-baumana-e1hek5",
+      "address": "ул. Баумана, 14А",
+      "venue": "v081"
+    },
+    {
+      "slug": "mamalysh-1quf8rv",
+      "address": "ул. Кремлёвская, 34",
+      "venue": "v082"
+    },
+    {
+      "slug": "marmelad-haz1gv",
+      "address": "ул. Петрова, 4В",
+      "venue": "v036"
+    },
+    {
+      "slug": "pochemuchka-ff1xh4",
+      "address": "ул. Красноармейская, 64",
+      "venue": "v083"
+    },
+    {
+      "slug": "evolyutsiya-e5dwr",
+      "address": "ул. Анциферова, 21",
+      "venue": "v084"
+    },
+    {
+      "slug": "yarkie-deti-nbmzis",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "yarkie-deti-16p35yi",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "alye-parusa-1fjsvg9",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "seven-kids-uhtr60",
+      "address": "ул. Эшкинина, 23, 1-й этаж",
+      "venue": "v085"
+    },
+    {
+      "slug": "luchik-detskiy-klub-r4uzqk",
+      "address": "ул. Машиностроителей, 8Г",
+      "venue": "v086"
+    },
+    {
+      "slug": "doshkol-nik-plyus-1rw1nbf",
+      "address": "Ленинский проспект, 30Б",
+      "venue": "v087"
+    },
+    {
+      "slug": "ostrov-detstva-1ji35d",
+      "address": "ул. Кирова, 3А/1, офис 3",
+      "venue": "v088"
+    },
+    {
+      "slug": "ya-znayu-gxuqfl",
+      "address": "ул. Свердлова, 40А/4",
+      "venue": "v089"
+    },
+    {
+      "slug": "yarkie-deti-1sbtjd4",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "yarkie-deti-1u9i8gg",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "al-fakids-1mtjehr",
+      "address": "ул. Красноармейская, 55",
+      "venue": "v062"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-jz9n54",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "m-tauer-sg774i",
+      "address": "ул. Советская, 97",
+      "venue": "v090"
+    },
+    {
+      "slug": "marmelad-ng9t42",
+      "address": "ул. Петрова, 4В",
+      "venue": "v036"
+    },
+    {
+      "slug": "marmelad-vf4kiy",
+      "address": "ул. Петрова, 4В",
+      "venue": "v036"
+    },
+    {
+      "slug": "umka-15zqz4k",
+      "address": "ул. Йывана Кырли, 19Б, ТЦ «Березово»",
+      "venue": "v091"
+    },
+    {
+      "slug": "uchenyy-kot-t54dom",
+      "address": "бул. Чавайна, 12А",
+      "venue": "v073"
+    },
+    {
+      "slug": "shkola-30-g5fvoo",
+      "address": "ул. Подольских Курсантов, 8Б",
+      "venue": "v092"
+    },
+    {
+      "slug": "evolyutsiya-gygar",
+      "address": "ул. Анциферова, 21",
+      "venue": "v084"
+    },
+    {
+      "slug": "yarkie-deti-1utk24w",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "alye-parusa-4qhh85",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "umnyy-l-venok-1i1eatc",
+      "address": "ул. Якова Эшпая, 156А",
+      "venue": "v093"
+    },
+    {
+      "slug": "imperiya-budushchego-1mm9y68",
+      "address": "Прибрежный проезд, 12",
+      "venue": "v068"
+    },
+    {
+      "slug": "legola-1c053w0",
+      "address": "ул. Кирова, 25",
+      "venue": "v094"
+    },
+    {
+      "slug": "skilloteka-1wnjgs6",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "studiya-ok-17l7w5z",
+      "address": "ул. Петрова, 23",
+      "venue": "v095"
+    },
+    {
+      "slug": "al-fakids-1irbf8h",
+      "address": "ул. Красноармейская, 55",
+      "venue": "v062"
+    },
+    {
+      "slug": "luchik-na-baumana-4z8s3b",
+      "address": "ул. Баумана, 14А",
+      "venue": "v081"
+    },
+    {
+      "slug": "uchenyy-kot-t7e6du",
+      "address": "бул. Чавайна, 12А",
+      "venue": "v073"
+    },
+    {
+      "slug": "alye-parusa-1grubsj",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "logoped-aktiv-1npkyow",
+      "address": "ул. Йывана Кырли, 19",
+      "venue": "v096"
+    },
+    {
+      "slug": "logos-1fgqupu",
+      "address": "ул. Меримского, 6",
+      "venue": "v097"
+    },
+    {
+      "slug": "skilloteka-1yivv61",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "multiskill-1m2n7b0",
+      "address": "ул. Машиностроителей, 11, 2-й этаж",
+      "venue": "v028"
+    },
+    {
+      "slug": "al-fakids-ssi1ti",
+      "address": "ул. Красноармейская, 55",
+      "venue": "v062"
+    },
+    {
+      "slug": "mozaika-roaiiy",
+      "address": "ул. Пушкина, 30",
+      "venue": "v098"
+    },
+    {
+      "slug": "happyaba-d6hqpq",
+      "address": "ул. Лобачевского, 9",
+      "venue": "v099"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1rpgzsg",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-7cif5s",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-occwft",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dk-im-xxx-letiya-pobedy-ufnzap",
+      "address": "ул. Первомайская, 109",
+      "venue": "v035"
+    },
+    {
+      "slug": "novye-lyudi-312piq",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "tsdyutt-klub-gerts-a0x91d",
+      "address": "ул. Красноармейская, 49А",
+      "venue": "v100"
+    },
+    {
+      "slug": "algoritmika-10eb8xg",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "infosfera-1lvredc",
+      "address": "ул. Эшкинина, 8А",
+      "venue": "v101"
+    },
+    {
+      "slug": "komp-yuternaya-akademiya-top-66zpj2",
+      "address": "ул. 70-летия Вооружённых Сил СССР, 20, 3-й этаж, каб. 308",
+      "venue": "v003"
+    },
+    {
+      "slug": "yarkie-deti-nvt3y0",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "skilloteka-1ass4q",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "imperiya-budushchego-1ryrr0a",
+      "address": "Прибрежный проезд, 12",
+      "venue": "v068"
+    },
+    {
+      "slug": "dvorets-kul-tury-rossiyskoy-armii-10wi890",
+      "address": "ул. Героев Сталинградской Битвы, 35",
+      "venue": "v029"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-x9vmec",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1b2kwbe",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-1bey15f",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "kvantorium-1jfr58g",
+      "address": "ул. Машиностроителей, 44А",
+      "venue": "v054"
+    },
+    {
+      "slug": "tsdyutt-klub-komp-yuter-mlxo7g",
+      "address": "ул. Пушкина, 25, 2-й этаж",
+      "venue": "v102"
+    },
+    {
+      "slug": "tsdyutt-klub-meteor-9gijz8",
+      "address": "ул. Якова Эшпая, 143",
+      "venue": "v103"
+    },
+    {
+      "slug": "yarkie-deti-s51osb",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "it-kids-1jtaabb",
+      "address": "ул. Эшкинина, 10Б",
+      "venue": "v104"
+    },
+    {
+      "slug": "maribot-1r7l21n",
+      "address": "ул. Прохорова, 37Б, каб. 310",
+      "venue": "v105"
+    },
+    {
+      "slug": "maribot-17vkmff",
+      "address": "ул. Прохорова, 37Б, каб. 310",
+      "venue": "v105"
+    },
+    {
+      "slug": "skilloteka-1vr8qng",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "it-kids-1f8qelr",
+      "address": "ул. Красноармейская, 113, 2-й этаж",
+      "venue": "v106"
+    },
+    {
+      "slug": "imperiya-budushchego-soi214",
+      "address": "Прибрежный проезд, 12",
+      "venue": "v068"
+    },
+    {
+      "slug": "algoritmika-7t9w9h",
+      "address": "бул. Чавайна, 15Б",
+      "venue": "v041"
+    },
+    {
+      "slug": "infosfera-amvpqd",
+      "address": "ул. Эшкинина, 8А",
+      "venue": "v101"
+    },
+    {
+      "slug": "margu-it-shkola-12-7u54a1",
+      "address": "ул. Кремлёвская, 44",
+      "venue": "v107"
+    },
+    {
+      "slug": "margu-it-shkola-12-11fhoh4",
+      "address": "ул. Машиностроителей, 15",
+      "venue": "v108"
+    },
+    {
+      "slug": "tsdyutt-klub-komp-yuter-1j43mi3",
+      "address": "ул. Пушкина, 25, 2-й этаж",
+      "venue": "v102"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-prpew6",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dvorets-tvorchestva-detey-i-molodezhi-1bvaapt",
+      "address": "ул. Пушкина, 32",
+      "venue": "v001"
+    },
+    {
+      "slug": "dk-im-v-i-lenina-11hv4c1",
+      "address": "ул. Машиностроителей, 22А",
+      "venue": "v021"
+    },
+    {
+      "slug": "lingva-z93xuj",
+      "address": "ул. Йывана Кырли, 15А",
+      "venue": "v072"
+    },
+    {
+      "slug": "m-tauer-1x5rq9j",
+      "address": "ул. Советская, 97",
+      "venue": "v090"
+    },
+    {
+      "slug": "margu-tsentr-dopolnitel-nogo-obrazovaniya-1l0m4v5",
+      "address": "ул. Кремлёвская, 44",
+      "venue": "v107"
+    },
+    {
+      "slug": "marmelad-120a5n0",
+      "address": "ул. Петрова, 4В",
+      "venue": "v036"
+    },
+    {
+      "slug": "more-18vg46k",
+      "address": "бул. Ураева, 4",
+      "venue": "v037"
+    },
+    {
+      "slug": "uchenyy-kot-18ge6bj",
+      "address": "бул. Чавайна, 12А",
+      "venue": "v073"
+    },
+    {
+      "slug": "shifu-uchit-1qjccuz",
+      "address": "ул. Первомайская, 86",
+      "venue": "v109"
+    },
+    {
+      "slug": "evolyutsiya-8fotnw",
+      "address": "ул. Анциферова, 21",
+      "venue": "v084"
+    },
+    {
+      "slug": "evolyutsiya-1qbskls",
+      "address": "ул. Воинов-Интернационалистов, 34",
+      "venue": "v110"
+    },
+    {
+      "slug": "yarkie-deti-1ilxrol",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "british-club-2r8tus",
+      "address": "Ленинский проспект, 25",
+      "venue": "v111"
+    },
+    {
+      "slug": "welcome-1fgyqob",
+      "address": "ул. Чкалова, 34",
+      "venue": "v112"
+    },
+    {
+      "slug": "lingva-zuqzug",
+      "address": "ул. Панфилова, 39, офис 114",
+      "venue": "v113"
+    },
+    {
+      "slug": "skilloteka-1vw96f0",
+      "address": "ул. Меримского, 2",
+      "venue": "v044"
+    },
+    {
+      "slug": "angl-ya-18xalm8",
+      "address": "ул. Павленко, 55",
+      "venue": "v114"
+    },
+    {
+      "slug": "angl-ya-1qoegle",
+      "address": "с. Семёновка, ул. Молодёжная, 16А",
+      "venue": "v115"
+    },
+    {
+      "slug": "studiya-ok-9j69cy",
+      "address": "ул. Петрова, 23",
+      "venue": "v095"
+    },
+    {
+      "slug": "studiya-ok-1msinij",
+      "address": "ул. Свердлова, 54",
+      "venue": "v116"
+    },
+    {
+      "slug": "tsdyutt-klub-gerts-1b6eiam",
+      "address": "ул. Красноармейская, 49А",
+      "venue": "v100"
+    },
+    {
+      "slug": "tsdyutt-klub-gerts-1gnga3k",
+      "address": "ул. Красноармейская, 49А",
+      "venue": "v100"
+    },
+    {
+      "slug": "yarkie-deti-1htvcrl",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "yarkie-deti-18rc954",
+      "address": "с. Семёновка, ул. Молодёжная, 15",
+      "venue": "v070"
+    },
+    {
+      "slug": "iq007-9juih2",
+      "address": "ул. Воинов-Интернационалистов, 34",
+      "venue": "v110"
+    },
+    {
+      "slug": "iq007-16kg529",
+      "address": "ул. Первомайская, 122",
+      "venue": "v117"
+    },
+    {
+      "slug": "uchenyy-kot-8wx3v1",
+      "address": "бул. Чавайна, 12А",
+      "venue": "v073"
+    }
+  ],
+  "pending": {
+    "overoll-na3mkx": "Объект или корпус требует сверки",
+    "sportivnaya-shkola-po-futbolu-i-regbi-1yvark9": "Объект или корпус требует сверки",
+    "sportivnaya-shkola-po-futbolu-i-regbi-14jbx0b": "Адрес учреждения, место занятия не установлено",
+    "chempionika-7c10f6": "Объект или корпус требует сверки",
+    "titan-1fkdrfe": "Нет однозначного соответствия зданию в населённом пункте",
+    "titan-1wcenyf": "Нет однозначного соответствия зданию в населённом пункте",
+    "chempionika-v0rwvu": "ФОК № 1, организация не подтверждена",
+    "sshor-po-plavaniyu-respubliki-mariy-el-yxayor": "Объект или корпус требует сверки",
+    "sportivnaya-shkola-po-gimnastike-18s6u5r": "Объект или корпус требует сверки",
+    "dvorets-sporta-olimp-1bdbavt": "Адрес учреждения, место занятия не установлено",
+    "sportivnaya-shkola-po-ledovym-vidam-sporta-eyv4nr": "Объект или корпус требует сверки",
+    "sportivnaya-shkola-po-ledovym-vidam-sporta-nx6de9": "Объект или корпус требует сверки",
+    "sshor-po-legkoy-atletike-1sonr9q": "Уточнить место проведения программы",
+    "sshor-po-legkoy-atletike-d6hseg": "Объект или корпус требует сверки",
+    "detskaya-shkola-pbk-tsska-y4pfff": "Объект или корпус требует сверки",
+    "libero-1ljkgnj": "Уточнить место проведения программы",
+    "sk-tarkhanovo-7qbx74": "Нет однозначного соответствия зданию в населённом пункте",
+    "konnyy-klub-gratsiya-1bt43sd": "Нет однозначного соответствия зданию в населённом пункте",
+    "dyuts-azimut-11ktee0": "Адрес учреждения, место занятия не установлено",
+    "sportivnaya-shkola-po-dzyudo-1wv7vnv": "Объект или корпус требует сверки",
+    "sportivnaya-shkola-po-dzyudo-1xivcov": "Объект или корпус требует сверки",
+    "bassai-r4xdmt": "Нет однозначного соответствия зданию в населённом пункте",
+    "oo-tekendo-dx323u": "Нет однозначного соответствия зданию в населённом пункте",
+    "spartanets-6m4qos": "Нет однозначного соответствия зданию в населённом пункте",
+    "maksimum-1gphldp": "Нет однозначного соответствия зданию в населённом пункте",
+    "arabesk-1gzz3oc": "Нет однозначного соответствия зданию в населённом пункте",
+    "bol-she-chem-tantsy-hw5y12": "Объект или корпус требует сверки",
+    "dshi-raduga-respublikanskaya-mckdgw": "Объект или корпус требует сверки",
+    "dshi-pri-kolledzhe-im-i-s-palantaya-c4a2jc": "Уточнить место проведения программы",
+    "dshi-pri-kolledzhe-im-i-s-palantaya-toy3eg": "Уточнить место проведения программы",
+    "dshi-2-1kfp4w3": "Нет однозначного соответствия зданию в населённом пункте",
+    "dshi-4-garmoniya-1xk3qnt": "Нет однозначного соответствия зданию в населённом пункте",
+    "dshi-6-13gssu3": "Уточнить место проведения программы",
+    "respublikanskiy-muzey-izobrazitel-nykh-iskusstv-17fhn3p": "Нет однозначного соответствия зданию в населённом пункте",
+    "detskaya-akademiya-5-12cdyzl": "Нет однозначного соответствия зданию в населённом пункте",
+    "kruzhok-12kolcg": "Нет однозначного соответствия зданию в населённом пункте",
+    "repa-1t0z9zm": "Нет однозначного соответствия зданию в населённом пункте",
+    "gimnaziya-sinyaya-ptitsa-1bhw8si": "Объект или корпус требует сверки",
+    "svetlyachok-1gn3su1": "Нет однозначного соответствия зданию в населённом пункте",
+    "shakhmatnaya-shkola-s-karyakina-rv1jkv": "Нет однозначного соответствия зданию в населённом пункте",
+    "detskaya-akademiya-5-etovjh": "Нет однозначного соответствия зданию в населённом пункте",
+    "detskaya-akademiya-5-njbo3m": "Нет однозначного соответствия зданию в населённом пункте",
+    "multiskill-468vmg": "Уточнить место проведения программы",
+    "m-tauer-1tgs4ip": "Нет однозначного соответствия зданию в населённом пункте",
+    "shkola-sovremennogo-obrazovaniya-ya-1tz9dm3": "Уточнить место проведения программы",
+    "detskaya-akademiya-5-1g1cps6": "Нет однозначного соответствия зданию в населённом пункте",
+    "logoped-aktiv-1y2g2y": "Нет однозначного соответствия зданию в населённом пункте",
+    "teart-12c8td1": "Уточнить место проведения программы",
+    "tsentr-detskogo-i-yunosheskogo-tekhnicheskogo-tvorchestva-1iunewf": "Нет однозначного соответствия зданию в населённом пункте",
+    "respublikanskiy-muzey-izobrazitel-nykh-iskusstv-1gfax84": "Адрес учреждения, место занятия не установлено",
+    "kiberone-1z0dhy8": "Нет однозначного соответствия зданию в населённом пункте",
+    "tsentr-detskogo-i-yunosheskogo-tekhnicheskogo-tvorchestva-1x9z5bu": "Нет однозначного соответствия зданию в населённом пункте",
+    "tsentr-detskogo-i-yunosheskogo-tekhnicheskogo-tvorchestva-gncbzj": "Нет однозначного соответствия зданию в населённом пункте",
+    "it-kids-1wzihad": "Уточнить место проведения программы",
+    "tsentr-detskogo-i-yunosheskogo-tekhnicheskogo-tvorchestva-1i07oam": "Нет однозначного соответствия зданию в населённом пункте",
+    "tsentr-detskogo-i-yunosheskogo-tekhnicheskogo-tvorchestva-16qzl7b": "Нет однозначного соответствия зданию в населённом пункте",
+    "tsentr-detskogo-i-yunosheskogo-tekhnicheskogo-tvorchestva-v8y9qn": "Нет однозначного соответствия зданию в населённом пункте",
+    "tsentr-detskogo-i-yunosheskogo-tekhnicheskogo-tvorchestva-1pxhd6d": "Нет однозначного соответствия зданию в населённом пункте",
+    "kiberone-nq3zn": "Нет однозначного соответствия зданию в населённом пункте",
+    "m-tauer-kln5ha": "Нет однозначного соответствия зданию в населённом пункте",
+    "evolyutsiya-173bg88": "Нет однозначного соответствия зданию в населённом пункте",
+    "go-english-nc1s8f": "Нет однозначного соответствия зданию в населённом пункте",
+    "detskaya-akademiya-5-unhyy7": "Нет однозначного соответствия зданию в населённом пункте",
+    "iq007-18q88z7": "Уточнить место проведения программы"
+  }
+}

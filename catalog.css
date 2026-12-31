@@ -409,6 +409,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px 16px;
 }
+/* Ссылки должны получить фильтры из адресной строки до первого перехода. */
+#listing[data-ready=false] a { pointer-events: none; }
 .org-card {
   display: flex;
   flex-direction: column;
@@ -512,6 +514,20 @@
   font: 14px/1.4 or;
   color: var(--muted);
   margin: 5px 0 13px;
+}
+/* Название организации должно быть выше области .more::after, покрывающей карточку. */
+.activity-card .org-summary a {
+  position: relative;
+  z-index: 3;
+}
+.activity-card .org-summary a:is(:hover, :focus-visible) {
+  color: var(--teal-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.activity-card .org-summary a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
 }
 .org-tags {
   flex-wrap: wrap;

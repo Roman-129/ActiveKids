@@ -17,7 +17,7 @@ export const categoryPath = (category: string) => `/catalog/${category}`;
 export const sectionPath = (organization: string) => `/sections/${organization}`;
 export const filterKeys = ['category', 'subcategory', 'age', 'q'] as const;
 export type Filters = Partial<Record<(typeof filterKeys)[number], string>>;
-export type ActivityRow = Pick<Activity, 'slug' | 'name' | 'activity' | 'address' | 'listing' | 'ages' | 'ageTexts'>;
+export type ActivityRow = Pick<Activity, 'slug' | 'name' | 'activity' | 'address' | 'listing' | 'ages' | 'ageTexts'> & { venue?: { id: string; point: [number, number] } };
 
 export function catalogSelection(slug: string): Filters {
   if (catalogCategories.some((item) => item.slug === slug)) return { category: slug };
